@@ -1,23 +1,26 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   AlertTriangle,
   CheckCircle2,
   MapPin,
   MessageSquarePlus,
+  Radio,
   Send,
 } from 'lucide-react';
 import { useCrisis } from '@/components/providers/crisis-provider';
 import { DayNightToggle } from '@/components/layout/day-night-toggle';
 import { VoiceInput } from '@/components/incidents/voice-input';
 import { cn } from '@/lib/utils';
+import type { IncidentRecord } from '@/types/crisis';
 
 const QUICK_TAGS = ['Flood', 'Fire', 'Cyclone', 'Medical', 'Trapped / Rescue', 'Power / Road'];
+const ACTIVE_BEACON_KEY = 'crisissense_active_citizen_incident';
 
 export default function CitizenSmsAppPage() {
-  const { theme, toggleTheme, submitReport } = useCrisis();
+  const { theme, toggleTheme, submitReport, incidents, refreshAll } = useCrisis();
 
   const [message, setMessage] = useState('');
   const [locationHint, setLocationHint] = useState('');
@@ -26,6 +29,28 @@ export default function CitizenSmsAppPage() {
   const [gpsLoading, setGpsLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [receipt, setReceipt] = useState<{ ok: boolean; text: string } | null>(null);
+  const [activeBeacon, setActiveBeacon] = useState<IncidentRecord | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const lastSentRef = useRef<{ lat: number; lng: number; at: number } | null>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(ACTIVE_BEACON_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as IncidentRecord;
+          if (parsed?.id && parsed.resolution_status !== 'resolved' && parsed.resolution_status !== 'rejected') {
+            setActiveBeacon(parsed);
+          } else {
+            localStorage.removeItem(ACTIVE_BEACON_KEY);
+          }
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) return;
@@ -43,6 +68,74 @@ export default function CitizenSmsAppPage() {
     );
     return () => navigator.geolocation.clearWatch(watchId);
   }, []);
+
+  // Push live GPS coordinate updates to the server while the emergency is unresolved
+  useEffect(() => {
+    if (!activeBeacon || !gpsCoords) return;
+
+    const latestMatch = incidents.find((i) => i.id === activeBeacon.id);
+    if (
+      latestMatch &&
+      (latestMatch.resolution_status === 'resolved' || latestMatch.resolution_status === 'rejected')
+    ) {
+      const doneTimer = setTimeout(() => {
+        setActiveBeacon(null);
+        localStorage.removeItem(ACTIVE_BEACON_KEY);
+        setReceipt({
+          ok: true,
+          text: `Emergency ${activeBeacon.incident_code} has been resolved by the community / command center. Live GPS sharing stopped.`,
+        });
+      }, 0);
+      return () => clearTimeout(doneTimer);
+    }
+
+    const now = Date.now();
+    const prev = lastSentRef.current;
+    const moved =
+      !prev ||
+      Math.abs(prev.lat - gpsCoords.lat) > 0.00005 ||
+      Math.abs(prev.lng - gpsCoords.lng) > 0.00005;
+    const stale = !prev || now - prev.at >= 10000;
+
+    if (!moved && !stale) return;
+
+    let cancelled = false;
+    lastSentRef.current = { lat: gpsCoords.lat, lng: gpsCoords.lng, at: now };
+
+    void fetch(`/api/incidents/${activeBeacon.id}/location`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        latitude: gpsCoords.lat,
+        longitude: gpsCoords.lng,
+        fallbackIncident: activeBeacon,
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data) return;
+        if (data.resolved) {
+          setActiveBeacon(null);
+          localStorage.removeItem(ACTIVE_BEACON_KEY);
+          setReceipt({
+            ok: true,
+            text: `Emergency ${activeBeacon.incident_code} has been resolved by the community / command center.`,
+          });
+        } else if (data.incident) {
+          setActiveBeacon(data.incident);
+          localStorage.setItem(ACTIVE_BEACON_KEY, JSON.stringify(data.incident));
+          setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+          void refreshAll();
+        }
+      })
+      .catch(() => {
+        // Keep activeBeacon so next GPS tick retries
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBeacon, gpsCoords, incidents, refreshAll]);
 
   const handleAttachGps = () => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -91,9 +184,18 @@ export default function CitizenSmsAppPage() {
       setMessage('');
       setLocationHint('');
       setSelectedTag(null);
+      if (res.incident) {
+        setActiveBeacon(res.incident);
+        try {
+          localStorage.setItem(ACTIVE_BEACON_KEY, JSON.stringify(res.incident));
+        } catch {
+          // Ignore storage errors
+        }
+        lastSentRef.current = gpsCoords ? { lat: gpsCoords.lat, lng: gpsCoords.lng, at: Date.now() } : null;
+      }
       setReceipt({
         ok: true,
-        text: 'Emergency SMS transmitted to CrisisSense Command Center for operator verification.',
+        text: 'Emergency SMS transmitted to CrisisSense Command Center. Live location will keep updating until resolved.',
       });
     } else {
       setReceipt({
@@ -222,6 +324,29 @@ export default function CitizenSmsAppPage() {
             <span>{sending ? 'Sending Emergency SMS...' : 'Send Emergency SMS'}</span>
           </button>
         </form>
+
+        {activeBeacon && (
+          <div
+            className={cn(
+              'rounded-2xl px-4 py-3 text-xs flex items-start gap-2.5 border',
+              theme === 'dark'
+                ? 'bg-red-500/15 border-red-400/30 text-red-100'
+                : 'bg-red-50 border-red-200 text-red-900'
+            )}
+          >
+            <Radio className="h-4 w-4 shrink-0 mt-0.5 text-red-500 animate-pulse" />
+            <div className="space-y-0.5">
+              <div className="font-semibold">
+                Live Help Beacon Active ({activeBeacon.incident_code})
+              </div>
+              <div className="text-[11px] opacity-90">
+                Your emergency location stays pinned on the Command Map and updates automatically until resolved by the community.
+                {gpsCoords ? ` Current GPS: ${gpsCoords.lat}, ${gpsCoords.lng}` : ''}
+                {lastSyncedAt ? ` (Synced ${lastSyncedAt})` : ''}
+              </div>
+            </div>
+          </div>
+        )}
 
         {receipt && (
           <div

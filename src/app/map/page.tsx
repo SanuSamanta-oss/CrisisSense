@@ -51,7 +51,7 @@ export default function IncidentMapPage() {
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const liveBeaconsRef = useRef<maplibregl.Marker[]>([]);
+  const liveBeaconsRef = useRef<Map<string, maplibregl.Marker>>(new Map());
 
   const [viewMode, setViewMode] = useState<MapViewMode>('global');
   const [basemapMode, setBasemapMode] = useState<MapBasemapMode>('default');
@@ -381,22 +381,41 @@ export default function IncidentMapPage() {
     syncMapDataLayers(map);
   }, [syncMapDataLayers]);
 
-  // Pulsing Red Emergency Beacons for live device_gps / citizen_sms emergencies
+  // Pulsing Red Emergency Beacons for unresolved live device_gps / citizen_sms emergencies
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
-    liveBeaconsRef.current.forEach((m) => m.remove());
-    liveBeaconsRef.current = [];
-
     const liveEmergencies = filteredIncidents.filter(
       (inc) =>
+        inc.resolution_status !== 'resolved' &&
+        inc.resolution_status !== 'rejected' &&
         (inc.location.verification_status === 'device_gps' || inc.source_channel === 'citizen_sms') &&
         inc.location.latitude !== null &&
         inc.location.longitude !== null
     );
 
+    const activeIds = new Set(liveEmergencies.map((i) => i.id));
+    const beacons = liveBeaconsRef.current;
+
+    // Remove beacons only when resolved, rejected, or filtered out
+    for (const [id, marker] of beacons.entries()) {
+      if (!activeIds.has(id)) {
+        marker.remove();
+        beacons.delete(id);
+      }
+    }
+
+    // Create new beacons or smoothly update coordinates of existing ones
     liveEmergencies.forEach((inc) => {
+      const lngLat: [number, number] = [inc.location.longitude!, inc.location.latitude!];
+      const existing = beacons.get(inc.id);
+      if (existing) {
+        existing.setLngLat(lngLat);
+        existing.getElement().onclick = () => setSelectedIncident(inc);
+        return;
+      }
+
       const el = document.createElement('button');
       el.type = 'button';
       el.title = `${inc.incident_code} — LIVE DEVICE GPS EMERGENCY`;
@@ -407,9 +426,9 @@ export default function IncidentMapPage() {
       el.onclick = () => setSelectedIncident(inc);
 
       const marker = new maplibregl.Marker({ element: el })
-        .setLngLat([inc.location.longitude!, inc.location.latitude!])
+        .setLngLat(lngLat)
         .addTo(map);
-      liveBeaconsRef.current.push(marker);
+      beacons.set(inc.id, marker);
     });
   }, [filteredIncidents]);
 

@@ -439,3 +439,69 @@ export function runLabelledEvaluation(): EvaluationRunResult {
   store.evaluationRuns.unshift(result);
   return result;
 }
+
+export function updateIncidentLocation(params: {
+  id: string;
+  latitude: number;
+  longitude: number;
+  fallbackIncident?: IncidentRecord;
+}): { incident: IncidentRecord | null; updated: boolean; resolved: boolean } {
+  const store = getStore();
+  let incident = store.incidents.find((i) => i.id === params.id) ?? null;
+
+  if (!incident && params.fallbackIncident && params.fallbackIncident.id === params.id) {
+    store.incidents.unshift(params.fallbackIncident);
+    incident = params.fallbackIncident;
+  }
+
+  if (!incident) {
+    return { incident: null, updated: false, resolved: false };
+  }
+
+  if (incident.resolution_status === 'resolved' || incident.resolution_status === 'rejected') {
+    return { incident, updated: false, resolved: true };
+  }
+
+  const now = new Date().toISOString();
+  const prevNorm = incident.location.normalized_text;
+  const isGenericGpsText = !prevNorm || prevNorm.startsWith('Live Device GPS (');
+
+  incident.location = {
+    ...incident.location,
+    raw_text:
+      incident.location.raw_text ||
+      `${params.latitude.toFixed(5)}, ${params.longitude.toFixed(5)}`,
+    normalized_text: isGenericGpsText
+      ? `Live Device GPS (${params.latitude.toFixed(4)}, ${params.longitude.toFixed(4)})`
+      : prevNorm,
+    latitude: params.latitude,
+    longitude: params.longitude,
+    verification_status: 'device_gps',
+  };
+  incident.missing_information = incident.missing_information.filter((m) => m !== 'location');
+  incident.audit_flags = incident.audit_flags.filter((f) => f.code !== 'MISSING_LOCATION');
+  incident.updated_at = now;
+
+  return { incident, updated: true, resolved: false };
+}
+
+export function syncOperationalIncidents(incoming: IncidentRecord[]): number {
+  const store = getStore();
+  const existingIds = new Set(store.incidents.map((i) => i.id));
+  let restored = 0;
+
+  for (const inc of incoming) {
+    if (!inc || !inc.id || inc.is_simulation || existingIds.has(inc.id)) continue;
+    store.incidents.push(inc);
+    existingIds.add(inc.id);
+    restored += 1;
+  }
+
+  if (restored > 0) {
+    store.incidents.sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    );
+  }
+
+  return restored;
+}

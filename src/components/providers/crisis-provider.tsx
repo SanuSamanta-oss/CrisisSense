@@ -68,7 +68,7 @@ interface CrisisContextValue {
     is_simulation?: boolean;
     manual_priority?: PriorityLevel;
     manual_category?: IncidentCategory;
-  }) => Promise<{ ok: boolean; offlineSaved?: boolean; error?: string }>;
+  }) => Promise<{ ok: boolean; incident?: IncidentRecord; offlineSaved?: boolean; error?: string }>;
   submitBulk: (messages: string[], isSimulation?: boolean) => Promise<{ ok: boolean; count?: number; error?: string }>;
   verifyIncident: (id: string, body: Record<string, unknown>) => Promise<{ ok: boolean; error?: string }>;
   handleDuplicate: (candidateId: string, action: 'merge' | 'dismiss' | 'unmerge') => Promise<{ ok: boolean; error?: string }>;
@@ -80,6 +80,29 @@ interface CrisisContextValue {
 }
 
 const CrisisContext = createContext<CrisisContextValue | null>(null);
+
+const CACHED_INCIDENTS_KEY = 'crisissense_cached_incidents';
+
+function readCachedIncidents(): IncidentRecord[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(CACHED_INCIDENTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as IncidentRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeCachedIncidents(list: IncidentRecord[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(CACHED_INCIDENTS_KEY, JSON.stringify(list.slice(0, 200)));
+  } catch {
+    // Ignore quota errors
+  }
+}
 
 export function CrisisProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -172,7 +195,28 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
       if (hRes.ok) setHealth(await hRes.json());
       if (opRes.ok) {
         const data = await opRes.json();
-        setIncidents(data.incidents || []);
+        const serverIncidents: IncidentRecord[] = data.incidents || [];
+        const cached = readCachedIncidents();
+        const serverMap = new Map(serverIncidents.map((i) => [i.id, i]));
+        const missingFromServer = cached.filter((c) => !c.is_simulation && !serverMap.has(c.id));
+
+        const mergedIncidents =
+          missingFromServer.length > 0
+            ? [...serverIncidents, ...missingFromServer].sort(
+                (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+              )
+            : serverIncidents;
+
+        if (missingFromServer.length > 0) {
+          void fetch('/api/incidents/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ incidents: missingFromServer }),
+          }).catch(() => {});
+        }
+
+        writeCachedIncidents(mergedIncidents);
+        setIncidents(mergedIncidents);
         setEvents(data.events || []);
         setVerificationDiffs(data.verificationDiffs || []);
         setDuplicateCandidates(data.duplicateCandidates || []);
@@ -260,8 +304,14 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
           const err = await res.json().catch(() => ({ error: 'Submission failed' }));
           return { ok: false, error: err.error || 'Submission failed' };
         }
+        const created = await res.json().catch(() => null);
+        const createdIncident = created?.incident as IncidentRecord | undefined;
+        if (createdIncident && !createdIncident.is_simulation) {
+          const existing = readCachedIncidents().filter((i) => i.id !== createdIncident.id);
+          writeCachedIncidents([createdIncident, ...existing]);
+        }
         await refreshAll();
-        return { ok: true };
+        return { ok: true, incident: createdIncident };
       } catch {
         const draft: OfflineDraft = {
           id: `draft-${Date.now()}`,
