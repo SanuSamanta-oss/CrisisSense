@@ -2,36 +2,40 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-canvas: #05110d;
-  --bg-surface: #0a1f18;
-  --bg-elevated: #0f2b22;
-  --bg-muted: #15382c;
-  --border-subtle: rgba(52, 211, 153, 0.08);
-  --border-strong: rgba(52, 211, 153, 0.16);
-  --text-primary: #ecfdf5;
-  --text-secondary: #a7cbbd;
-  --text-muted: #6fa390;
-  --accent-blue: #10b981;
+  --bg-canvas: #020a24;
+  --bg-surface: #03195b;
+  --bg-elevated: #072270;
+  --bg-muted: #0b2cb1;
+  --border-subtle: rgba(203, 233, 253, 0.08);
+  --border-strong: rgba(55, 129, 252, 0.22);
+  --text-primary: #f2f9ff;
+  --text-secondary: #cbe9fd;
+  --text-muted: #7eb2f7;
+  --accent-blue: #1951fc;
+  --accent-sky: #3781fc;
+  --accent-ice: #cbe9fd;
   --accent-red: #ef4444;
   --accent-amber: #f59e0b;
-  --accent-green: #34d399;
+  --accent-green: #10b981;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg-canvas: #eef5f2;
+  --bg-canvas: #eef7fe;
   --bg-surface: #ffffff;
-  --bg-elevated: #f4faf7;
-  --bg-muted: #e3f0ea;
-  --border-subtle: rgba(6, 78, 59, 0.07);
-  --border-strong: rgba(6, 78, 59, 0.14);
-  --text-primary: #06281e;
-  --text-secondary: #2d5a4b;
-  --text-muted: #5b8577;
-  --accent-blue: #059669;
+  --bg-elevated: #e2f2fe;
+  --bg-muted: #cbe9fd;
+  --border-subtle: rgba(3, 25, 91, 0.07);
+  --border-strong: rgba(11, 44, 177, 0.16);
+  --text-primary: #03195b;
+  --text-secondary: #0b2cb1;
+  --text-muted: #466bb8;
+  --accent-blue: #1951fc;
+  --accent-sky: #3781fc;
+  --accent-ice: #cbe9fd;
   --accent-red: #dc2626;
   --accent-amber: #d97706;
-  --accent-green: #10b981;
+  --accent-green: #059669;
   color-scheme: light;
 }
 
@@ -73,8 +77,8 @@
   textarea {
     outline: none;
     transition-property: color, background-color, border-color, transform, box-shadow, opacity;
-    transition-duration: 180ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   button:focus,
@@ -100,6 +104,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(52, 211, 153, 0.22);
+  background: rgba(55, 129, 252, 0.3);
   border-radius: 9999px;
 }

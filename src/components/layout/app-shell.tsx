@@ -82,17 +82,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion={settings?.reduced_motion ? 'always' : 'user'}>
       <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)] p-2 sm:p-3 gap-3">
-        {/* Floating Pill Emerald Desktop Sidebar */}
+        {/* Floating Pill Blue-Gradient Desktop Sidebar */}
         <motion.aside
           initial={false}
           animate={{ width: collapsed ? 76 : 252 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 28, mass: 0.9 }}
           className="hidden lg:flex flex-col shrink-0 rounded-[28px] sticky top-3 h-[calc(100vh-1.5rem)] z-30 select-none overflow-hidden shadow-xl"
           style={{
             background:
               theme === 'dark'
-                ? 'linear-gradient(180deg, #135943 0%, #0b2d22 52%, #061812 100%)'
-                : 'linear-gradient(180deg, #15664c 0%, #0e4332 60%, #08291f 100%)',
+                ? 'linear-gradient(180deg, #1951fc 0%, #0b2cb1 46%, #03195b 100%)'
+                : 'linear-gradient(180deg, #3781fc 0%, #1951fc 48%, #0b2cb1 100%)',
           }}
           aria-label="Primary Navigation"
         >
@@ -111,7 +111,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     className="min-w-0"
                   >
                     <div className="text-sm font-semibold tracking-tight text-white truncate">{t.brand}</div>
-                    <div className="text-[10px] text-emerald-200/75 uppercase tracking-wider truncate">
+                    <div className="text-[10px] text-[#cbe9fd]/80 uppercase tracking-wider truncate">
                       Triage Command
                     </div>
                   </motion.div>
@@ -141,21 +141,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     'flex items-center gap-3 rounded-full px-2.5 py-2 text-sm relative overflow-hidden transition-colors',
                     active
-                      ? 'text-[#08291f] font-semibold'
-                      : 'text-emerald-100/85 hover:bg-white/10 hover:text-white'
+                      ? 'text-[#03195b] font-semibold'
+                      : 'text-[#cbe9fd] hover:bg-white/15 hover:text-white'
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="sidebar-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 30, mass: 0.85 }}
                       className="absolute inset-0 rounded-full bg-white shadow-md -z-10"
                     />
                   )}
                   <span
                     className={cn(
                       'h-7 w-7 rounded-full flex items-center justify-center shrink-0 transition-colors',
-                      active ? 'bg-emerald-950/10 text-[#08291f]' : 'bg-white/10 text-emerald-50'
+                      active ? 'bg-[#cbe9fd]/60 text-[#03195b]' : 'bg-white/15 text-[#cbe9fd]'
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <span
                       className={cn(
                         'ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold',
-                        active ? 'bg-emerald-600 text-white' : 'bg-amber-400/20 text-amber-200'
+                        active ? 'bg-[#1951fc] text-white' : 'bg-[#cbe9fd]/20 text-[#cbe9fd]'
                       )}
                     >
                       {item.badge}
@@ -221,10 +221,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 initial={{ x: -290 }}
                 animate={{ x: 0 }}
                 exit={{ x: -290 }}
-                transition={{ type: 'spring', stiffness: 340, damping: 32 }}
+                transition={{ type: 'spring', stiffness: 250, damping: 30 }}
                 className="fixed inset-y-2 left-2 w-72 rounded-3xl z-50 flex flex-col lg:hidden shadow-2xl overflow-hidden"
                 style={{
-                  background: 'linear-gradient(180deg, #135943 0%, #0b2d22 55%, #061812 100%)',
+                  background: 'linear-gradient(180deg, #1951fc 0%, #0b2cb1 48%, #03195b 100%)',
                 }}
               >
                 <div className="h-16 flex items-center justify-between px-4">
@@ -255,8 +255,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         className={cn(
                           'flex items-center gap-3 rounded-full px-3 py-2 text-sm',
                           active
-                            ? 'bg-white text-[#08291f] font-semibold'
-                            : 'text-emerald-100/85 hover:bg-white/10'
+                            ? 'bg-white text-[#03195b] font-semibold'
+                            : 'text-[#cbe9fd] hover:bg-white/15'
                         )}
                       >
                         <Icon className="h-4 w-4 shrink-0" />
@@ -420,9 +420,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <main className="flex-1 px-1 sm:px-2 py-2 min-w-0">
             <motion.div
               key={pathname}
-              initial={{ opacity: 0, x: 14 }}
+              initial={{ opacity: 0, x: 18 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             >
               {children}
             </motion.div>
