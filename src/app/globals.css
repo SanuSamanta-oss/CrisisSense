@@ -2,15 +2,15 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-canvas: #061540;
-  --bg-surface: #091f5c;
-  --bg-elevated: #122a70;
-  --bg-muted: #1b3687;
-  --border-subtle: rgba(208, 228, 254, 0.08);
-  --border-strong: rgba(112, 150, 209, 0.24);
+  --bg-canvas: #132046;
+  --bg-surface: #1c2d61;
+  --bg-elevated: #263c7a;
+  --bg-muted: #314b91;
+  --border-subtle: rgba(208, 228, 254, 0.10);
+  --border-strong: rgba(112, 150, 209, 0.28);
   --text-primary: #f9fbff;
   --text-secondary: #e8f2fe;
-  --text-muted: #cbe0ff;
+  --text-muted: #d0e4fe;
   --accent-blue: #334daf;
   --accent-sky: #7096d1;
   --accent-link: #d0e4fe;
