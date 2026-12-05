@@ -231,7 +231,7 @@ export default function AiIntelligencePage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="text-xs font-semibold uppercase tracking-wide">{entry.agent_name}</span>
-                    <span className="rounded-full bg-[#334DAF]/35 text-[#E8F2FE] px-2.5 py-0.5 text-[11px] font-mono">
+                    <span className="rounded-full bg-[#334DAF] text-[#F9FBFF] px-2.5 py-0.5 text-[11px] font-mono shadow-sm">
                       {entry.prompt_version}
                     </span>
                     <span className="text-[11px] text-[var(--text-muted)]">

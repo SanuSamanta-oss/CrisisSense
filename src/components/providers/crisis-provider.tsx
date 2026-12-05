@@ -203,9 +203,24 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
     const interval = setInterval(() => {
       void refreshAll();
     }, 5000);
+
+    let channel: ReturnType<NonNullable<ReturnType<typeof createSupabaseBrowserClient>>['channel']> | null = null;
+    const sb = createSupabaseBrowserClient();
+    if (sb) {
+      channel = sb
+        .channel('crisissense-incidents-realtime')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'incidents' }, () => {
+          void refreshAll();
+        })
+        .subscribe();
+    }
+
     return () => {
       clearTimeout(initial);
       clearInterval(interval);
+      if (channel && sb) {
+        void sb.removeChannel(channel);
+      }
     };
   }, [refreshAll]);
 
