@@ -91,8 +91,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           style={{
             background:
               theme === 'dark'
-                ? 'linear-gradient(180deg, #1951fc 0%, #0b2cb1 46%, #03195b 100%)'
-                : 'linear-gradient(180deg, #3781fc 0%, #1951fc 48%, #0b2cb1 100%)',
+                ? 'linear-gradient(180deg, #334DAF 0%, #1c3282 48%, #091F5C 100%)'
+                : 'linear-gradient(180deg, #7096D1 0%, #334DAF 52%, #091F5C 100%)',
           }}
           aria-label="Primary Navigation"
         >
@@ -111,7 +111,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     className="min-w-0"
                   >
                     <div className="text-sm font-semibold tracking-tight text-white truncate">{t.brand}</div>
-                    <div className="text-[10px] text-[#cbe9fd]/80 uppercase tracking-wider truncate">
+                    <div className="text-[10px] text-[#E8F2FE]/85 uppercase tracking-wider truncate">
                       Triage Command
                     </div>
                   </motion.div>
@@ -141,21 +141,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     'flex items-center gap-3 rounded-full px-2.5 py-2 text-sm relative overflow-hidden transition-colors',
                     active
-                      ? 'text-[#03195b] font-semibold'
-                      : 'text-[#cbe9fd] hover:bg-white/15 hover:text-white'
+                      ? 'text-[#091F5C] font-semibold'
+                      : 'text-[#E8F2FE] hover:bg-white/15 hover:text-[#F9FBFF]'
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="sidebar-active-pill"
                       transition={{ type: 'spring', stiffness: 260, damping: 30, mass: 0.85 }}
-                      className="absolute inset-0 rounded-full bg-white shadow-md -z-10"
+                      className="absolute inset-0 rounded-full bg-[#F9FBFF] shadow-md -z-10"
                     />
                   )}
                   <span
                     className={cn(
                       'h-7 w-7 rounded-full flex items-center justify-center shrink-0 transition-colors',
-                      active ? 'bg-[#cbe9fd]/60 text-[#03195b]' : 'bg-white/15 text-[#cbe9fd]'
+                      active ? 'bg-[#D0E4FE] text-[#091F5C]' : 'bg-white/15 text-[#E8F2FE]'
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <span
                       className={cn(
                         'ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold',
-                        active ? 'bg-[#1951fc] text-white' : 'bg-[#cbe9fd]/20 text-[#cbe9fd]'
+                        active ? 'bg-[#334DAF] text-[#F9FBFF]' : 'bg-[#D0E4FE]/20 text-[#E8F2FE]'
                       )}
                     >
                       {item.badge}
@@ -224,7 +224,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 transition={{ type: 'spring', stiffness: 250, damping: 30 }}
                 className="fixed inset-y-2 left-2 w-72 rounded-3xl z-50 flex flex-col lg:hidden shadow-2xl overflow-hidden"
                 style={{
-                  background: 'linear-gradient(180deg, #1951fc 0%, #0b2cb1 48%, #03195b 100%)',
+                  background: 'linear-gradient(180deg, #334DAF 0%, #1c3282 48%, #091F5C 100%)',
                 }}
               >
                 <div className="h-16 flex items-center justify-between px-4">
@@ -255,8 +255,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         className={cn(
                           'flex items-center gap-3 rounded-full px-3 py-2 text-sm',
                           active
-                            ? 'bg-white text-[#03195b] font-semibold'
-                            : 'text-[#cbe9fd] hover:bg-white/15'
+                            ? 'bg-[#F9FBFF] text-[#091F5C] font-semibold'
+                            : 'text-[#E8F2FE] hover:bg-white/15'
                         )}
                       >
                         <Icon className="h-4 w-4 shrink-0" />

@@ -426,7 +426,7 @@ export function IncidentReviewDrawer({
                   type="button"
                   disabled={busy}
                   onClick={handleSaveEdit}
-                  className="rounded-full bg-[#1951fc] hover:bg-[#3781fc] text-white px-4 py-1.5 text-xs font-medium disabled:opacity-50"
+                  className="rounded-full bg-[#334DAF] hover:bg-[#7096D1] text-[#F9FBFF] px-4 py-1.5 text-xs font-medium disabled:opacity-50"
                 >
                   Save Edits & Verify
                 </button>

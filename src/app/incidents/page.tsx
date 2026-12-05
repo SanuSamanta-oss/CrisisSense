@@ -158,7 +158,7 @@ export default function LiveIncidentsPage() {
                     <motion.span
                       layoutId="intake-tab-pill"
                       transition={{ type: 'spring', stiffness: 260, damping: 30, mass: 0.85 }}
-                      className="absolute inset-0 rounded-full bg-[#1951fc] -z-10 shadow-sm"
+                      className="absolute inset-0 rounded-full bg-[#334DAF] -z-10 shadow-sm"
                     />
                   )}
                   {tab === 'single' ? 'Single Report' : tab === 'bulk' ? 'Bulk Import' : 'Manual Fallback Entry'}
@@ -181,7 +181,7 @@ export default function LiveIncidentsPage() {
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1951fc] hover:bg-[#3781fc] text-white px-4 py-2 text-xs font-medium disabled:opacity-50 shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#334DAF] hover:bg-[#7096D1] text-[#F9FBFF] px-4 py-2 text-xs font-medium disabled:opacity-50 shadow-sm"
             >
               <Upload className="h-3.5 w-3.5" />
               <span>{busy ? 'Importing...' : 'Process Bulk Messages'}</span>
@@ -225,7 +225,7 @@ export default function LiveIncidentsPage() {
               <button
                 type="submit"
                 disabled={busy || singleMsg.trim().length < 3}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1951fc] hover:bg-[#3781fc] text-white px-5 py-2.5 text-xs font-medium disabled:opacity-50 shadow-sm"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#334DAF] hover:bg-[#7096D1] text-[#F9FBFF] px-5 py-2.5 text-xs font-medium disabled:opacity-50 shadow-sm"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{busy ? 'Submitting...' : t.actions.submitReport}</span>
@@ -433,7 +433,7 @@ export default function LiveIncidentsPage() {
                 <button
                   type="button"
                   onClick={() => setSelected(inc)}
-                  className="rounded-full bg-[#1951fc] hover:bg-[#3781fc] text-white px-4 py-1.5 text-xs font-medium shadow-sm"
+                  className="rounded-full bg-[#334DAF] hover:bg-[#7096D1] text-[#F9FBFF] px-4 py-1.5 text-xs font-medium shadow-sm"
                 >
                   {t.actions.review}
                 </button>

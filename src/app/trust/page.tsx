@@ -45,7 +45,7 @@ export default function TrustReliabilityPage() {
           type="button"
           disabled={running}
           onClick={handleRun}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#1951fc] hover:bg-[#3781fc] disabled:opacity-50 text-white px-4 py-2 text-xs font-medium shadow-sm"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#334DAF] hover:bg-[#7096D1] disabled:opacity-50 text-[#F9FBFF] px-4 py-2 text-xs font-medium shadow-sm"
         >
           <PlayCircle className="h-4 w-4" />
           <span>{running ? 'Evaluating...' : t.actions.runEvaluation}</span>

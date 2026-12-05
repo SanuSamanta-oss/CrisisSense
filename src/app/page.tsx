@@ -93,7 +93,7 @@ export default function CommandCenterPage() {
           </Link>
           <Link
             href="/incidents"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1951fc] hover:bg-[#3781fc] text-white px-4 py-2 text-xs font-medium shadow-sm transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#334DAF] hover:bg-[#7096D1] text-[#F9FBFF] px-4 py-2 text-xs font-medium shadow-sm transition-colors"
           >
             <span>Open Priority Queue</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -139,7 +139,7 @@ export default function CommandCenterPage() {
           <button
             type="submit"
             disabled={submitting || quickMsg.trim().length < 3}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1951fc] hover:bg-[#3781fc] disabled:opacity-50 text-white px-5 py-2.5 text-sm font-medium shrink-0 shadow-sm"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#334DAF] hover:bg-[#7096D1] disabled:opacity-50 text-[#F9FBFF] px-5 py-2.5 text-sm font-medium shrink-0 shadow-sm"
           >
             <Send className="h-3.5 w-3.5" />
             <span>{submitting ? 'Processing...' : t.actions.submitReport}</span>
@@ -154,7 +154,7 @@ export default function CommandCenterPage() {
         <section className="xl:col-span-2 rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Live Incident Feed</h2>
-            <Link href="/incidents" className="text-xs text-[#3781fc] hover:underline">
+            <Link href="/incidents" className="text-xs text-[#7096D1] hover:underline">
               View full queue
             </Link>
           </div>
@@ -258,7 +258,7 @@ export default function CommandCenterPage() {
                     <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={24} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#1951fc" radius={[8, 8, 0, 0]} />
+                    <Bar dataKey="count" fill="#334DAF" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -271,7 +271,7 @@ export default function CommandCenterPage() {
                     <Tooltip />
                     <Bar dataKey="count" radius={[8, 8, 0, 0]}>
                       {langData.map((_, idx) => (
-                        <Cell key={idx} fill="#3781fc" />
+                        <Cell key={idx} fill="#7096D1" />
                       ))}
                     </Bar>
                   </BarChart>

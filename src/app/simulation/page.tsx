@@ -137,7 +137,7 @@ export default function SimulationLabPage() {
                   type="button"
                   disabled={stepIndex >= totalSteps}
                   onClick={handleStartOrResume}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1951fc] hover:bg-[#3781fc] disabled:opacity-40 text-white px-4 py-1.5 font-medium shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#334DAF] hover:bg-[#7096D1] disabled:opacity-40 text-[#F9FBFF] px-4 py-1.5 font-medium shadow-sm"
                 >
                   <Play className="h-3.5 w-3.5" />
                   <span>{stepIndex === 0 ? 'Start Simulation' : 'Resume'}</span>
