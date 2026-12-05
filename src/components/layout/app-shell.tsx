@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, LayoutGroup, motion, MotionConfig } from 'motion/react';
 import {
   Activity,
   BarChart3,
@@ -129,62 +129,64 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <nav className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  title={collapsed ? item.label : undefined}
-                  className={cn(
-                    'flex items-center gap-3 rounded-full px-2.5 py-2 text-sm relative overflow-hidden transition-colors',
-                    active
-                      ? 'text-[#091F5C] font-semibold'
-                      : 'text-[#E8F2FE] hover:bg-white/15 hover:text-[#F9FBFF]'
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="sidebar-active-pill"
-                      transition={{ type: 'spring', stiffness: 260, damping: 30, mass: 0.85 }}
-                      className="absolute inset-0 rounded-full bg-[#F9FBFF] shadow-md -z-10"
-                    />
-                  )}
-                  <span
+            <LayoutGroup id="sidebar-nav">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    title={collapsed ? item.label : undefined}
                     className={cn(
-                      'h-7 w-7 rounded-full flex items-center justify-center shrink-0 transition-colors',
-                      active ? 'bg-[#D0E4FE] text-[#091F5C]' : 'bg-white/15 text-[#E8F2FE]'
+                      'flex items-center gap-3 rounded-full px-2.5 py-2 text-sm relative z-10',
+                      active
+                        ? 'text-[#091F5C] font-semibold'
+                        : 'text-[#E8F2FE] hover:bg-white/15 hover:text-[#F9FBFF]'
                     )}
                   >
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  <AnimatePresence initial={false}>
-                    {!collapsed && (
+                    {active && (
                       <motion.span
-                        initial={{ opacity: 0, x: -6 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -6 }}
-                        transition={{ duration: 0.15 }}
-                        className="truncate flex-1"
-                      >
-                        {item.label}
-                      </motion.span>
+                        layoutId="sidebar-active-pill"
+                        transition={{ type: 'spring', stiffness: 190, damping: 24, mass: 0.9 }}
+                        className="absolute inset-0 rounded-full bg-[#F9FBFF] shadow-md -z-10"
+                      />
                     )}
-                  </AnimatePresence>
-                  {!collapsed && item.badge ? (
                     <span
                       className={cn(
-                        'ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold',
-                        active ? 'bg-[#334DAF] text-[#F9FBFF]' : 'bg-[#D0E4FE]/20 text-[#E8F2FE]'
+                        'h-7 w-7 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200',
+                        active ? 'bg-[#D0E4FE] text-[#091F5C]' : 'bg-white/15 text-[#E8F2FE]'
                       )}
                     >
-                      {item.badge}
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
-                  ) : null}
-                </Link>
-              );
-            })}
+                    <AnimatePresence initial={false}>
+                      {!collapsed && (
+                        <motion.span
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -6 }}
+                          transition={{ duration: 0.18 }}
+                          className="truncate flex-1"
+                        >
+                          {item.label}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                    {!collapsed && item.badge ? (
+                      <span
+                        className={cn(
+                          'ml-auto rounded-full px-2 py-0.5 text-[10px] font-semibold',
+                          active ? 'bg-[#334DAF] text-[#F9FBFF]' : 'bg-[#D0E4FE]/20 text-[#E8F2FE]'
+                        )}
+                      >
+                        {item.badge}
+                      </span>
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </LayoutGroup>
           </nav>
 
           <AnimatePresence initial={false}>
