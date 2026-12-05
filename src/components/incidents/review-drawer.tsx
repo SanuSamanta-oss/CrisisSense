@@ -19,45 +19,34 @@ export function IncidentReviewDrawer({
   incident: IncidentRecord | null;
   onClose: () => void;
 }) {
+  if (!incident) return null;
+  return <IncidentReviewDrawerInner key={incident.id} incident={incident} onClose={onClose} />;
+}
+
+function IncidentReviewDrawerInner({
+  incident,
+  onClose,
+}: {
+  incident: IncidentRecord;
+  onClose: () => void;
+}) {
   const { verifyIncident, settings } = useCrisis();
   const [editMode, setEditMode] = useState(false);
   const [rejectMode, setRejectMode] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Editable fields initialized when drawer opens
-  const [priority, setPriority] = useState<PriorityLevel>(incident?.priority || 'medium');
-  const [category, setCategory] = useState<IncidentCategory>(incident?.incident_type || 'unknown');
-  const [locText, setLocText] = useState(incident?.location.normalized_text || incident?.location.raw_text || '');
-  const [lat, setLat] = useState(incident?.location.latitude?.toString() || '');
-  const [lng, setLng] = useState(incident?.location.longitude?.toString() || '');
+  const [priority, setPriority] = useState<PriorityLevel>(incident.priority);
+  const [category, setCategory] = useState<IncidentCategory>(incident.incident_type);
+  const [locText, setLocText] = useState(incident.location.normalized_text || incident.location.raw_text || '');
+  const [lat, setLat] = useState(incident.location.latitude?.toString() || '');
+  const [lng, setLng] = useState(incident.location.longitude?.toString() || '');
   const [verifyLocation, setVerifyLocation] = useState(false);
-  const [affected, setAffected] = useState(incident?.people_affected?.toString() || '');
-  const [trapped, setTrapped] = useState(incident?.people_trapped?.toString() || '');
-  const [injurySeverity, setInjurySeverity] = useState<InjurySeverity>(incident?.injuries.severity || 'unknown');
+  const [affected, setAffected] = useState(incident.people_affected?.toString() || '');
+  const [trapped, setTrapped] = useState(incident.people_trapped?.toString() || '');
+  const [injurySeverity, setInjurySeverity] = useState<InjurySeverity>(incident.injuries.severity);
   const [notes, setNotes] = useState('');
   const [rejectionReason, setRejectionReason] = useState('');
-
-  React.useEffect(() => {
-    if (incident) {
-      setPriority(incident.priority);
-      setCategory(incident.incident_type);
-      setLocText(incident.location.normalized_text || incident.location.raw_text || '');
-      setLat(incident.location.latitude?.toString() || '');
-      setLng(incident.location.longitude?.toString() || '');
-      setVerifyLocation(false);
-      setAffected(incident.people_affected?.toString() || '');
-      setTrapped(incident.people_trapped?.toString() || '');
-      setInjurySeverity(incident.injuries.severity);
-      setNotes('');
-      setRejectionReason('');
-      setEditMode(false);
-      setRejectMode(false);
-      setError(null);
-    }
-  }, [incident]);
-
-  if (!incident) return null;
 
   const displayMsg = settings?.pii_masking_enabled ? incident.masked_message : incident.original_message;
 

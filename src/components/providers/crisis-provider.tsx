@@ -95,11 +95,13 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const savedTheme = (localStorage.getItem('crisissense_theme') as 'dark' | 'light') || 'dark';
     const savedLocale = (localStorage.getItem('crisissense_locale') as UiLocale) || 'en';
-    setTheme(savedTheme);
-    setLocaleState(savedLocale);
     document.documentElement.setAttribute('data-theme', savedTheme);
+    queueMicrotask(() => {
+      setTheme(savedTheme);
+      setLocaleState(savedLocale);
+      setIsOnline(typeof navigator !== 'undefined' ? navigator.onLine : true);
+    });
 
-    setIsOnline(typeof navigator !== 'undefined' ? navigator.onLine : true);
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
     window.addEventListener('online', onOnline);
@@ -161,11 +163,16 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refreshAll();
+    const initial = setTimeout(() => {
+      void refreshAll();
+    }, 0);
     const interval = setInterval(() => {
-      refreshAll();
+      void refreshAll();
     }, 5000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(interval);
+    };
   }, [refreshAll]);
 
   const submitReport: CrisisContextValue['submitReport'] = useCallback(

@@ -25,11 +25,11 @@ interface WeatherState {
 
 const DAY_LABELS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
-function getWeatherIcon(code: number) {
-  if (code >= 95) return CloudLightning;
-  if (code >= 51) return CloudRain;
-  if (code >= 1 && code <= 48) return Cloud;
-  return Sun;
+function WeatherIcon({ code }: { code: number }) {
+  if (code >= 95) return <CloudLightning className="h-4 w-4 text-[#F9FBFF] shrink-0" aria-hidden="true" />;
+  if (code >= 51) return <CloudRain className="h-4 w-4 text-[#F9FBFF] shrink-0" aria-hidden="true" />;
+  if (code >= 1 && code <= 48) return <Cloud className="h-4 w-4 text-[#F9FBFF] shrink-0" aria-hidden="true" />;
+  return <Sun className="h-4 w-4 text-[#F9FBFF] shrink-0" aria-hidden="true" />;
 }
 
 export function SidebarWeatherCard() {
@@ -125,7 +125,7 @@ export function SidebarWeatherCard() {
       year: 'numeric',
     });
 
-  const Icon = getWeatherIcon(selectedIdx === 0 ? weather.weatherCode : activeDay?.weatherCode ?? 0);
+  const activeWeatherCode = selectedIdx === 0 ? weather.weatherCode : activeDay?.weatherCode ?? 0;
 
   return (
     <div
@@ -138,7 +138,7 @@ export function SidebarWeatherCard() {
       {/* Top Row: Date & Icon */}
       <div className="flex items-center justify-between gap-2 text-[10px] text-[#E8F2FE]/90">
         <span className="truncate font-medium">{displayDate}</span>
-        <Icon className="h-4 w-4 text-[#F9FBFF] shrink-0" aria-hidden="true" />
+        <WeatherIcon code={activeWeatherCode} />
       </div>
 
       {/* Middle Row: Temp + Feels Like / High-Low */}

@@ -35,17 +35,13 @@ export default function SimulationLabPage() {
   };
 
   useEffect(() => {
-    if (!running) {
+    if (!running || stepIndex >= totalSteps) {
       if (timerRef.current) clearTimeout(timerRef.current);
-      return;
-    }
-    if (stepIndex >= totalSteps) {
-      setRunning(false);
       return;
     }
     const delayMs = Math.max(600, Math.round(2200 / speed));
     timerRef.current = setTimeout(() => {
-      runNextStep(stepIndex);
+      void runNextStep(stepIndex);
     }, delayMs);
 
     return () => {

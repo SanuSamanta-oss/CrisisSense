@@ -28,7 +28,7 @@ import {
 import { useCrisis } from '@/components/providers/crisis-provider';
 import { SidebarWeatherCard } from '@/components/layout/weather-card';
 import { DayNightToggle } from '@/components/layout/day-night-toggle';
-import { LANGUAGE_OPTIONS, type UiLocale } from '@/lib/i18n/translations';
+import { LANGUAGE_OPTIONS } from '@/lib/i18n/translations';
 import { cn } from '@/lib/utils';
 
 export function AppShell({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState, useSyncExternalStore } from 'react';
 import { Mic, MicOff, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -20,21 +20,21 @@ export function VoiceInput({
 }: {
   onTranscriptReady: (transcript: string) => void;
 }) {
-  const [supported, setSupported] = useState(false);
+  const supported = useSyncExternalStore(
+    () => () => {},
+    () => {
+      const win = window as unknown as {
+        SpeechRecognition?: unknown;
+        webkitSpeechRecognition?: unknown;
+      };
+      return Boolean(win.SpeechRecognition || win.webkitSpeechRecognition);
+    },
+    () => false
+  );
   const [recording, setRecording] = useState(false);
   const [speechLang, setSpeechLang] = useState<string>('en-IN');
   const [error, setError] = useState<string | null>(null);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
-
-  useEffect(() => {
-    const win = window as unknown as {
-      SpeechRecognition?: new () => SpeechRecognitionInstance;
-      webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
-    };
-    if (win.SpeechRecognition || win.webkitSpeechRecognition) {
-      setSupported(true);
-    }
-  }, []);
 
   const toggleRecording = () => {
     setError(null);
