@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { GitMerge, Plus, Search, Upload } from 'lucide-react';
 import { useCrisis } from '@/components/providers/crisis-provider';
 import {
@@ -140,22 +141,30 @@ export default function LiveIncidentsPage() {
       {/* Intake Panel */}
       <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            {(['single', 'bulk', 'manual'] as const).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setIntakeTab(tab)}
-                className={cn(
-                  'rounded-md px-3 py-1.5 text-xs font-medium border transition-colors',
-                  intakeTab === tab
-                    ? 'bg-blue-600/15 text-blue-400 border-blue-500/40'
-                    : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]'
-                )}
-              >
-                {tab === 'single' ? 'Single Report' : tab === 'bulk' ? 'Bulk Import' : 'Manual Fallback Entry'}
-              </button>
-            ))}
+          <div className="flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1">
+            {(['single', 'bulk', 'manual'] as const).map((tab) => {
+              const active = intakeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setIntakeTab(tab)}
+                  className={cn(
+                    'relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors z-10',
+                    active ? 'text-blue-400' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="intake-tab-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                      className="absolute inset-0 rounded-md bg-blue-600/15 border border-blue-500/35 -z-10"
+                    />
+                  )}
+                  {tab === 'single' ? 'Single Report' : tab === 'bulk' ? 'Bulk Import' : 'Manual Fallback Entry'}
+                </button>
+              );
+            })}
           </div>
           {intakeTab !== 'bulk' && <VoiceInput onTranscriptReady={(text) => setSingleMsg(text)} />}
         </div>

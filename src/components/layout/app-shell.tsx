@@ -91,9 +91,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           aria-label="Primary Navigation"
         >
           <div className="h-14 flex items-center justify-between px-4 border-b border-[var(--border-subtle)]">
-            <Link href="/" className="flex items-center gap-2.5 min-w-0">
-              <div className="h-8 w-8 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                <ShieldCheck className="h-4 w-4 text-blue-500" />
+            <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
+              <div className="h-8 w-8 rounded-lg bg-white border border-[var(--border-strong)] p-1 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <img src="/logo.png" alt="CrisisSense Logo" className="h-full w-full object-contain" />
               </div>
               {!collapsed && (
                 <div className="min-w-0">
@@ -125,12 +125,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors relative',
+                    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors relative overflow-hidden',
                     active
-                      ? 'bg-blue-600/15 text-blue-400 font-medium border border-blue-500/30'
-                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)] border border-transparent'
+                      ? 'text-blue-400 font-medium'
+                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]'
                   )}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="sidebar-active-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-blue-600/15 border border-blue-500/30 -z-10"
+                    />
+                  )}
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {!collapsed && <span className="truncate flex-1">{item.label}</span>}
                   {!collapsed && item.badge ? (
@@ -173,7 +180,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className="fixed inset-y-0 left-0 w-72 bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] z-50 flex flex-col lg:hidden"
               >
                 <div className="h-14 flex items-center justify-between px-4 border-b border-[var(--border-subtle)]">
-                  <span className="font-semibold text-sm">{t.brand}</span>
+                  <div className="flex items-center gap-2">
+                    <div className="h-7 w-7 rounded-md bg-white border border-[var(--border-strong)] p-0.5 flex items-center justify-center">
+                      <img src="/logo.png" alt="CrisisSense Logo" className="h-full w-full object-contain" />
+                    </div>
+                    <span className="font-semibold text-sm">{t.brand}</span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setMobileOpen(false)}
@@ -360,9 +372,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <main className="flex-1 p-4 md:p-6 min-w-0">
             <motion.div
               key={pathname}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18 }}
+              initial={{ opacity: 0, x: 12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               {children}
             </motion.div>
