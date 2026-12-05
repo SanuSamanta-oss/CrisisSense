@@ -3,6 +3,16 @@ import { IngestBulkReportSchema, IngestSingleReportSchema } from '@/lib/schemas/
 import { checkRateLimit } from '@/lib/security/rate-limit';
 import { ingestMessage } from '@/lib/data/store';
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
 export async function POST(request: NextRequest) {
   const ip = request.headers.get('x-forwarded-for') || 'local';
   const rate = checkRateLimit(`extract:${ip}`);
@@ -41,14 +51,14 @@ export async function POST(request: NextRequest) {
       results.push(res);
     }
 
-    return NextResponse.json({ count: results.length, results }, { status: 201 });
+    return NextResponse.json({ count: results.length, results }, { status: 201, headers: CORS_HEADERS });
   }
 
   const parsed = IngestSingleReportSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'Validation failed', details: parsed.error.flatten() },
-      { status: 400 }
+      { status: 400, headers: CORS_HEADERS }
     );
   }
 
@@ -61,5 +71,5 @@ export async function POST(request: NextRequest) {
     manual_category: parsed.data.manual_category,
   });
 
-  return NextResponse.json(result, { status: 201 });
+  return NextResponse.json(result, { status: 201, headers: CORS_HEADERS });
 }

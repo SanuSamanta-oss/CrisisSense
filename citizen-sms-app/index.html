@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrisisSense — Standalone Citizen Emergency SMS App</title>
+  <style>
+    :root {
+      --bg: #e8f2fe;
+      --card: #f9fbff;
+      --input: #d0e4fe;
+      --text: #091f5c;
+      --muted: #334daf;
+      --accent: #334daf;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(9, 31, 92, 0.12);
+    }
+    h1 { margin: 0 0 4px; font-size: 18px; }
+    p.sub { margin: 0 0 16px; font-size: 12px; color: var(--muted); }
+    .banner {
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+    input, textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: var(--input);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    input::placeholder, textarea::placeholder { color: #334daf; opacity: 0.75; }
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: #f9fbff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #263d94; }
+    .status { margin-top: 12px; font-size: 12px; border-radius: 14px; padding: 10px 14px; display: none; }
+    .status.ok { display: block; background: #d1fae5; color: #065f46; }
+    .status.err { display: block; background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>CrisisSense Citizen SMS</h1>
+    <p class="sub">Standalone Emergency Message Sender (Detached App)</p>
+    <div class="banner">Prototype SMS Relay. For life-threatening emergencies, call 112 directly.</div>
+
+    <form id="smsForm">
+      <label for="endpoint">Command Center API URL</label>
+      <input id="endpoint" type="url" value="http://localhost:3000/api/extract" required />
+
+      <label for="msg">Emergency Message (Any Language)</label>
+      <textarea id="msg" rows="4" placeholder="Describe emergency, people trapped/injured, and location..." required></textarea>
+
+      <label for="loc">Landmark / Location (Optional)</label>
+      <input id="loc" type="text" placeholder="e.g. Salt Lake Sector 5, Block B" />
+
+      <button type="submit">Send Emergency SMS</button>
+    </form>
+    <div id="status" class="status"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById('smsForm');
+    const statusEl = document.getElementById('status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.className = 'status';
+      const endpoint = document.getElementById('endpoint').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      const loc = document.getElementById('loc').value.trim();
+      const fullMessage = loc ? `${msg} Location: ${loc}` : msg;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: fullMessage, source_channel: 'citizen_sms' })
+        });
+        if (!res.ok) throw new Error('Server returned ' + res.status);
+        document.getElementById('msg').value = '';
+        document.getElementById('loc').value = '';
+        statusEl.textContent = 'Emergency SMS delivered to CrisisSense Command Center.';
+        statusEl.className = 'status ok';
+      } catch (err) {
+        statusEl.textContent = 'Failed to send: ' + err.message;
+        statusEl.className = 'status err';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,11 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { motion } from 'motion/react';
 import {
   AlertTriangle,
-  ArrowLeft,
   CheckCircle2,
   MapPin,
   MessageSquarePlus,
@@ -107,19 +105,19 @@ export default function CitizenSmsAppPage() {
           </div>
           <div className="flex items-center gap-2">
             <DayNightToggle theme={theme} onToggle={toggleTheme} />
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Command</span>
-            </Link>
           </div>
         </div>
 
         {/* Prototype Safety Banner */}
-        <div className="rounded-2xl bg-amber-500/15 px-4 py-2.5 text-xs text-amber-300 flex items-start gap-2.5">
-          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
+        <div
+          className={cn(
+            'rounded-2xl px-4 py-2.5 text-xs flex items-start gap-2.5',
+            theme === 'dark' ? 'bg-amber-500/15 text-amber-200' : 'bg-amber-100 text-amber-900'
+          )}
+        >
+          <AlertTriangle
+            className={cn('h-4 w-4 shrink-0 mt-0.5', theme === 'dark' ? 'text-amber-300' : 'text-amber-700')}
+          />
           <span>
             Prototype Citizen SMS Relay. For life-threatening real emergencies, always call 112 or local emergency services directly.
           </span>
@@ -190,7 +188,7 @@ export default function CitizenSmsAppPage() {
                 disabled={gpsLoading}
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] px-3.5 py-2 text-xs font-medium shrink-0"
               >
-                <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                <MapPin className={cn('h-3.5 w-3.5', theme === 'dark' ? 'text-emerald-400' : 'text-emerald-700')} />
                 <span>{gpsLoading ? 'Locating...' : gpsCoords ? `${gpsCoords.lat}, ${gpsCoords.lng}` : 'Attach GPS'}</span>
               </button>
             </div>
@@ -210,7 +208,13 @@ export default function CitizenSmsAppPage() {
           <div
             className={cn(
               'rounded-2xl px-4 py-3 text-xs flex items-start gap-2',
-              receipt.ok ? 'bg-emerald-500/15 text-emerald-300' : 'bg-red-500/15 text-red-300'
+              receipt.ok
+                ? theme === 'dark'
+                  ? 'bg-emerald-500/15 text-emerald-200'
+                  : 'bg-emerald-100 text-emerald-900'
+                : theme === 'dark'
+                  ? 'bg-red-500/15 text-red-200'
+                  : 'bg-red-100 text-red-900'
             )}
           >
             <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
