@@ -15,7 +15,7 @@ type AuthMethod = 'email' | 'phone';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { theme, toggleTheme, updateSettings } = useCrisis();
+  const { theme, toggleTheme, updateSettings, markAuthenticated } = useCrisis();
 
   const [waveRevealed, setWaveRevealed] = useState(false);
   const [mode, setMode] = useState<AuthMode>('signin');
@@ -33,7 +33,7 @@ export default function LoginPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    const t = setTimeout(() => setWaveRevealed(true), 950);
+    const t = setTimeout(() => setWaveRevealed(true), 1650);
     return () => clearTimeout(t);
   }, []);
 
@@ -52,9 +52,10 @@ export default function LoginPage() {
     if (!supabase || !isSupabaseConfigured()) {
       // Prototype mode fallback when Supabase Auth is not configured
       await updateSettings({ operator_name: email.split('@')[0] || 'Operator-01' });
+      markAuthenticated();
       setStatusMsg('Signed in (Prototype Operator Session). Redirecting...');
       setLoading(false);
-      setTimeout(() => router.push('/'), 500);
+      setTimeout(() => router.push('/'), 400);
       return;
     }
 
@@ -63,6 +64,7 @@ export default function LoginPage() {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         await updateSettings({ operator_name: email.split('@')[0] });
+        markAuthenticated();
         router.push('/');
       } else {
         const { error } = await supabase.auth.signUp({ email: email.trim(), password });
@@ -90,9 +92,10 @@ export default function LoginPage() {
 
     if (!supabase || !isSupabaseConfigured()) {
       await updateSettings({ operator_name: `Op-${phone.slice(-4)}` });
+      markAuthenticated();
       setStatusMsg('Phone operator session started (Prototype Mode). Redirecting...');
       setLoading(false);
-      setTimeout(() => router.push('/'), 500);
+      setTimeout(() => router.push('/'), 400);
       return;
     }
 
@@ -110,6 +113,7 @@ export default function LoginPage() {
         });
         if (error) throw error;
         await updateSettings({ operator_name: `Op-${phone.slice(-4)}` });
+        markAuthenticated();
         router.push('/');
       }
     } catch (err) {
@@ -136,45 +140,58 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] flex items-center justify-center p-4 sm:p-6">
-      {/* Liquid Wave Reveal Curtain */}
+      {/* Multi-Layer Liquid Wave Reveal Curtain */}
       <AnimatePresence>
         {!waveRevealed && (
           <motion.div
             initial={{ y: 0 }}
-            animate={{ y: '-115%' }}
+            animate={{ y: '-120%' }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 pointer-events-none flex flex-col justify-end"
+            transition={{ delay: 0.45, duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-50 pointer-events-none flex flex-col justify-end overflow-hidden"
             style={{
               background: 'linear-gradient(180deg, #091F5C 0%, #334DAF 55%, #7096D1 100%)',
             }}
           >
             <div className="flex flex-col items-center justify-center flex-1 text-[#F9FBFF] gap-3">
               <motion.div
-                initial={{ scale: 0.85, opacity: 0 }}
+                initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.4 }}
-                className="h-14 w-14 rounded-full bg-white p-2.5 shadow-xl"
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="h-16 w-16 rounded-full bg-white p-3 shadow-2xl"
               >
                 <img src="/logo.png" alt="CrisisSense" className="h-full w-full object-contain" />
               </motion.div>
               <motion.span
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15, duration: 0.35 }}
-                className="text-lg font-semibold tracking-tight"
+                transition={{ delay: 0.15, duration: 0.4 }}
+                className="text-xl font-semibold tracking-tight"
               >
                 CrisisSense
               </motion.span>
             </div>
-            {/* Smooth SVG Wave Bottom Edge */}
-            <svg
-              viewBox="0 0 1440 120"
-              className="w-full h-20 text-[var(--bg-canvas)] fill-current -mb-1"
-              preserveAspectRatio="none"
-            >
-              <path d="M0,64 C320,120 560,0 960,64 C1200,104 1340,48 1440,32 L1440,120 L0,120 Z" />
-            </svg>
+            {/* Undulating Dual SVG Wave Bottom Edge */}
+            <div className="relative w-full h-24 -mb-1 overflow-hidden">
+              <motion.svg
+                animate={{ x: [0, -40, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                viewBox="0 0 1440 120"
+                className="absolute bottom-0 left-0 w-[110%] h-24 text-[#D0E4FE]/40 fill-current"
+                preserveAspectRatio="none"
+              >
+                <path d="M0,48 C280,110 620,10 980,72 C1220,112 1340,40 1440,24 L1440,120 L0,120 Z" />
+              </motion.svg>
+              <motion.svg
+                animate={{ x: [-30, 0, -30] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                viewBox="0 0 1440 120"
+                className="absolute bottom-0 left-0 w-[110%] h-20 text-[var(--bg-canvas)] fill-current"
+                preserveAspectRatio="none"
+              >
+                <path d="M0,64 C320,120 560,0 960,64 C1200,104 1340,48 1440,32 L1440,120 L0,120 Z" />
+              </motion.svg>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

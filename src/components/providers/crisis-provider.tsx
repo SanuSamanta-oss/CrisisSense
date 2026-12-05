@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { TRANSLATIONS, type TranslationBundle, type UiLocale } from '@/lib/i18n/translations';
+import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { listOfflineDrafts, removeOfflineDraft, saveOfflineDraft, type OfflineDraft } from '@/lib/offline/drafts';
 import type {
   AppSettings,
@@ -54,6 +55,10 @@ interface CrisisContextValue {
   offlineDrafts: OfflineDraft[];
   isOnline: boolean;
   isLoading: boolean;
+  isAuthenticated: boolean;
+  authChecked: boolean;
+  markAuthenticated: () => void;
+  signOut: () => Promise<void>;
   refreshAll: () => Promise<void>;
   submitReport: (payload: {
     message: string;
@@ -93,16 +98,31 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
   const [offlineDrafts, setOfflineDrafts] = useState<OfflineDraft[]>([]);
   const [isOnline, setIsOnline] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
     const savedTheme = (localStorage.getItem('crisissense_theme') as 'dark' | 'light') || 'dark';
     const savedLocale = (localStorage.getItem('crisissense_locale') as UiLocale) || 'en';
+    const localAuthed = localStorage.getItem('crisissense_authed') === 'true';
     document.documentElement.setAttribute('data-theme', savedTheme);
-    queueMicrotask(() => {
+
+    const checkAuth = async () => {
+      let authed = localAuthed;
+      if (isSupabaseConfigured()) {
+        const sb = createSupabaseBrowserClient();
+        if (sb) {
+          const { data } = await sb.auth.getSession();
+          if (data.session) authed = true;
+        }
+      }
       setTheme(savedTheme);
       setLocaleState(savedLocale);
       setIsOnline(typeof navigator !== 'undefined' ? navigator.onLine : true);
-    });
+      setIsAuthenticated(authed);
+      setAuthChecked(true);
+    };
+    void checkAuth();
 
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
@@ -351,6 +371,20 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
     await refreshAll();
   }, [refreshAll]);
 
+  const markAuthenticated = useCallback(() => {
+    localStorage.setItem('crisissense_authed', 'true');
+    setIsAuthenticated(true);
+  }, []);
+
+  const signOut = useCallback(async () => {
+    localStorage.removeItem('crisissense_authed');
+    setIsAuthenticated(false);
+    if (isSupabaseConfigured()) {
+      const sb = createSupabaseBrowserClient();
+      if (sb) await sb.auth.signOut();
+    }
+  }, []);
+
   return (
     <CrisisContext.Provider
       value={{
@@ -373,6 +407,10 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
         offlineDrafts,
         isOnline,
         isLoading,
+        isAuthenticated,
+        authChecked,
+        markAuthenticated,
+        signOut,
         refreshAll,
         submitReport,
         submitBulk,

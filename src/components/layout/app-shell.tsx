@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, LayoutGroup, motion, MotionConfig } from 'motion/react';
 import {
   Activity,
@@ -33,6 +33,7 @@ import { cn } from '@/lib/utils';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const isStandalonePage = pathname === '/login' || pathname === '/citizen';
   const {
     theme,
@@ -43,9 +44,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     incidents,
     offlineDrafts,
     isOnline,
+    isAuthenticated,
+    authChecked,
     settings,
     syncOfflineDrafts,
   } = useCrisis();
+
+  useEffect(() => {
+    if (authChecked && !isAuthenticated && !isStandalonePage) {
+      router.replace('/login');
+    }
+  }, [authChecked, isAuthenticated, isStandalonePage, router]);
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -89,6 +98,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </MotionConfig>
     );
+  }
+
+  if (!authChecked || !isAuthenticated) {
+    return null;
   }
 
   return (
