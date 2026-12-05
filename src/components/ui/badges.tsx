@@ -21,22 +21,22 @@ import type {
 export function PriorityBadge({ priority }: { priority: PriorityLevel }) {
   const styles: Record<PriorityLevel, { cls: string; Icon: React.ElementType; label: string }> = {
     critical: {
-      cls: 'bg-red-500/15 text-red-400 border-red-500/40 font-semibold',
+      cls: 'bg-red-500/15 text-red-400 font-semibold',
       Icon: AlertOctagon,
       label: 'CRITICAL',
     },
     high: {
-      cls: 'bg-amber-500/15 text-amber-400 border-amber-500/40 font-semibold',
+      cls: 'bg-amber-500/15 text-amber-400 font-semibold',
       Icon: AlertTriangle,
       label: 'HIGH',
     },
     medium: {
-      cls: 'bg-blue-500/15 text-blue-400 border-blue-500/35 font-medium',
+      cls: 'bg-emerald-500/15 text-emerald-400 font-medium',
       Icon: Info,
       label: 'MEDIUM',
     },
     low: {
-      cls: 'bg-slate-500/15 text-slate-400 border-slate-500/30 font-medium',
+      cls: 'bg-slate-500/15 text-slate-400 font-medium',
       Icon: Clock,
       label: 'LOW',
     },
@@ -47,7 +47,7 @@ export function PriorityBadge({ priority }: { priority: PriorityLevel }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] tracking-wide uppercase whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] tracking-wide uppercase whitespace-nowrap',
         cls
       )}
     >
@@ -60,22 +60,22 @@ export function PriorityBadge({ priority }: { priority: PriorityLevel }) {
 export function VerificationBadge({ status }: { status: HumanVerificationStatus }) {
   const map: Record<HumanVerificationStatus, { cls: string; Icon: React.ElementType; label: string }> = {
     needs_verification: {
-      cls: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+      cls: 'bg-amber-500/15 text-amber-400',
       Icon: ShieldAlert,
       label: 'Needs Review',
     },
     operator_verified: {
-      cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35',
+      cls: 'bg-emerald-500/15 text-emerald-400',
       Icon: CheckCircle2,
       label: 'Verified',
     },
     edited_and_verified: {
-      cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35',
+      cls: 'bg-emerald-500/15 text-emerald-400',
       Icon: CheckCircle2,
       label: 'Edited & Verified',
     },
     rejected: {
-      cls: 'bg-red-500/10 text-red-400 border-red-500/30',
+      cls: 'bg-red-500/15 text-red-400',
       Icon: XCircle,
       label: 'Rejected',
     },
@@ -85,7 +85,7 @@ export function VerificationBadge({ status }: { status: HumanVerificationStatus 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap',
         cls
       )}
     >
@@ -98,21 +98,21 @@ export function VerificationBadge({ status }: { status: HumanVerificationStatus 
 export function LocationStatusBadge({ status }: { status: LocationVerificationStatus }) {
   const map: Record<LocationVerificationStatus, { cls: string; label: string }> = {
     missing: {
-      cls: 'bg-slate-500/10 text-[var(--text-muted)] border-[var(--border-subtle)]',
+      cls: 'bg-[var(--bg-muted)] text-[var(--text-muted)]',
       label: 'Location Missing',
     },
     extracted: {
-      cls: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+      cls: 'bg-amber-500/15 text-amber-400',
       label: 'AI Extracted (Unverified)',
     },
     operator_verified: {
-      cls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35',
+      cls: 'bg-emerald-500/15 text-emerald-400',
       label: 'Operator Verified Pin',
     },
   };
   const { cls, label } = map[status];
   return (
-    <span className={cn('inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap', cls)}>
+    <span className={cn('inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap', cls)}>
       {label}
     </span>
   );
@@ -130,10 +130,10 @@ export function ProcessingStatusBadge({ status }: { status: ProcessingStatus }) 
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap',
+        'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap',
         isErr
-          ? 'bg-red-500/10 text-red-400 border-red-500/30'
-          : 'bg-[var(--bg-muted)] text-[var(--text-secondary)] border-[var(--border-subtle)]'
+          ? 'bg-red-500/15 text-red-400'
+          : 'bg-[var(--bg-muted)] text-[var(--text-secondary)]'
       )}
     >
       {labels[status]}

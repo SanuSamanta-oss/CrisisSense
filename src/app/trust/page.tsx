@@ -45,7 +45,7 @@ export default function TrustReliabilityPage() {
           type="button"
           disabled={running}
           onClick={handleRun}
-          className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white px-3.5 py-2 text-xs font-medium"
+          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white px-4 py-2 text-xs font-medium shadow-sm"
         >
           <PlayCircle className="h-4 w-4" />
           <span>{running ? 'Evaluating...' : t.actions.runEvaluation}</span>
@@ -96,7 +96,7 @@ export default function TrustReliabilityPage() {
                   {metricRows.map((row) => (
                     <tr key={row.name} className="border-b border-[var(--border-subtle)]/60">
                       <td className="py-2 pr-4 font-medium">{row.name}</td>
-                      <td className="py-2 pr-4 font-mono font-semibold text-blue-400">{row.value}</td>
+                      <td className="py-2 pr-4 font-mono font-semibold text-emerald-400">{row.value}</td>
                       <td className="py-2 text-[var(--text-secondary)]">{row.formula}</td>
                     </tr>
                   ))}

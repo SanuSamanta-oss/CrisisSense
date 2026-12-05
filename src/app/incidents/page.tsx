@@ -139,9 +139,9 @@ export default function LiveIncidentsPage() {
       </div>
 
       {/* Intake Panel */}
-      <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+      <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1">
+          <div className="flex items-center gap-1 rounded-full bg-[var(--bg-elevated)] p-1">
             {(['single', 'bulk', 'manual'] as const).map((tab) => {
               const active = intakeTab === tab;
               return (
@@ -150,15 +150,15 @@ export default function LiveIncidentsPage() {
                   type="button"
                   onClick={() => setIntakeTab(tab)}
                   className={cn(
-                    'relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors z-10',
-                    active ? 'text-blue-400' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors z-10',
+                    active ? 'text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="intake-tab-pill"
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 rounded-md bg-blue-600/15 border border-blue-500/35 -z-10"
+                      className="absolute inset-0 rounded-full bg-emerald-600 -z-10 shadow-sm"
                     />
                   )}
                   {tab === 'single' ? 'Single Report' : tab === 'bulk' ? 'Bulk Import' : 'Manual Fallback Entry'}
@@ -176,12 +176,12 @@ export default function LiveIncidentsPage() {
               value={bulkText}
               onChange={(e) => setBulkText(e.target.value)}
               placeholder="Paste one citizen message per line (up to 50 messages)..."
-              className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs"
+              className="w-full rounded-2xl bg-[var(--bg-elevated)] p-3.5 text-xs"
             />
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-1.5 text-xs font-medium disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 text-xs font-medium disabled:opacity-50 shadow-sm"
             >
               <Upload className="h-3.5 w-3.5" />
               <span>{busy ? 'Importing...' : 'Process Bulk Messages'}</span>
@@ -195,7 +195,7 @@ export default function LiveIncidentsPage() {
                   aria-label="Manual priority"
                   value={manualPriority}
                   onChange={(e) => setManualPriority(e.target.value as PriorityLevel)}
-                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+                  className="rounded-full bg-[var(--bg-elevated)] px-3 py-1.5"
                 >
                   <option value="critical">Manual Priority: Critical</option>
                   <option value="high">Manual Priority: High</option>
@@ -206,7 +206,7 @@ export default function LiveIncidentsPage() {
                   aria-label="Manual category"
                   value={manualCategory}
                   onChange={(e) => setManualCategory(e.target.value as IncidentCategory)}
-                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+                  className="rounded-full bg-[var(--bg-elevated)] px-3 py-1.5"
                 >
                   {['flood', 'cyclone', 'fire', 'earthquake', 'medical', 'rescue', 'infrastructure', 'other'].map((c) => (
                     <option key={c} value={c}>Category: {c}</option>
@@ -214,18 +214,18 @@ export default function LiveIncidentsPage() {
                 </select>
               </div>
             )}
-            <div className="flex flex-col sm:flex-row gap-2">
+            <div className="flex flex-col sm:flex-row gap-2.5">
               <input
                 type="text"
                 value={singleMsg}
                 onChange={(e) => setSingleMsg(e.target.value)}
                 placeholder="Enter citizen report message..."
-                className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm"
+                className="flex-1 rounded-full bg-[var(--bg-elevated)] px-4 py-2.5 text-sm"
               />
               <button
                 type="submit"
                 disabled={busy || singleMsg.trim().length < 3}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 text-xs font-medium disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 text-xs font-medium disabled:opacity-50 shadow-sm"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{busy ? 'Submitting...' : t.actions.submitReport}</span>
@@ -283,22 +283,22 @@ export default function LiveIncidentsPage() {
       )}
 
       {/* Filters */}
-      <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 flex flex-wrap items-center gap-2.5 text-xs">
+      <section className="rounded-2xl bg-[var(--bg-surface)] p-3.5 shadow-sm flex flex-wrap items-center gap-2.5 text-xs">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="h-3.5 w-3.5 absolute left-2.5 top-2.5 text-[var(--text-muted)]" />
+          <Search className="h-3.5 w-3.5 absolute left-3 top-2.5 text-[var(--text-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search ID, message, or location..."
-            className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] pl-8 pr-3 py-1.5"
+            className="w-full rounded-full bg-[var(--bg-elevated)] pl-8 pr-4 py-2"
           />
         </div>
         <select
           aria-label="Filter by priority"
           value={priorityFilter}
           onChange={(e) => setPriorityFilter(e.target.value)}
-          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+          className="rounded-full bg-[var(--bg-elevated)] px-3 py-2"
         >
           <option value="all">All Priorities</option>
           <option value="critical">Critical</option>
@@ -310,7 +310,7 @@ export default function LiveIncidentsPage() {
           aria-label="Filter by category"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+          className="rounded-full bg-[var(--bg-elevated)] px-3 py-2"
         >
           <option value="all">All Categories</option>
           {['flood', 'cyclone', 'fire', 'earthquake', 'medical', 'rescue', 'infrastructure', 'other', 'unknown'].map((c) => (
@@ -321,7 +321,7 @@ export default function LiveIncidentsPage() {
           aria-label="Filter by language"
           value={languageFilter}
           onChange={(e) => setLanguageFilter(e.target.value)}
-          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+          className="rounded-full bg-[var(--bg-elevated)] px-3 py-2"
         >
           <option value="all">All Languages</option>
           {['english', 'hindi', 'bengali', 'romanized_bengali', 'romanized_hindi', 'mixed', 'unknown'].map((l) => (
@@ -332,7 +332,7 @@ export default function LiveIncidentsPage() {
           aria-label="Filter by verification"
           value={verificationFilter}
           onChange={(e) => setVerificationFilter(e.target.value)}
-          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+          className="rounded-full bg-[var(--bg-elevated)] px-3 py-2"
         >
           <option value="all">All Verification</option>
           <option value="needs_verification">Needs Review</option>
@@ -344,14 +344,14 @@ export default function LiveIncidentsPage() {
           aria-label="Filter by location status"
           value={locationFilter}
           onChange={(e) => setLocationFilter(e.target.value)}
-          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+          className="rounded-full bg-[var(--bg-elevated)] px-3 py-2"
         >
           <option value="all">All Locations</option>
           <option value="operator_verified">Operator Verified</option>
           <option value="extracted">Extracted Only</option>
           <option value="missing">Missing</option>
         </select>
-        <label className="inline-flex items-center gap-1.5 px-2 cursor-pointer">
+        <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[var(--bg-elevated)] cursor-pointer">
           <input
             type="checkbox"
             checked={suspiciousOnly}
@@ -363,7 +363,7 @@ export default function LiveIncidentsPage() {
           aria-label="Sort order"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as 'priority' | 'newest')}
-          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+          className="rounded-full bg-[var(--bg-elevated)] px-3 py-2"
         >
           <option value="priority">Sort: Highest Priority</option>
           <option value="newest">Sort: Newest First</option>
@@ -372,7 +372,7 @@ export default function LiveIncidentsPage() {
 
       {/* Incident Cards */}
       {filtered.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[var(--border-strong)] p-10 text-center text-xs text-[var(--text-muted)]">
+        <div className="rounded-2xl bg-[var(--bg-surface)] p-10 text-center text-xs text-[var(--text-muted)] shadow-sm">
           No incidents match the current filters.
         </div>
       ) : (
@@ -381,10 +381,8 @@ export default function LiveIncidentsPage() {
             <article
               key={inc.id}
               className={cn(
-                'rounded-lg border bg-[var(--bg-surface)] p-4 space-y-3 transition-colors',
-                inc.priority === 'critical'
-                  ? 'border-l-4 border-l-red-500 border-[var(--border-strong)]'
-                  : 'border-[var(--border-subtle)]'
+                'rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3 transition-colors',
+                inc.priority === 'critical' ? 'ring-2 ring-red-500/40' : ''
               )}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -435,7 +433,7 @@ export default function LiveIncidentsPage() {
                 <button
                   type="button"
                   onClick={() => setSelected(inc)}
-                  className="rounded-md bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 text-xs font-medium"
+                  className="rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 text-xs font-medium shadow-sm"
                 >
                   {t.actions.review}
                 </button>

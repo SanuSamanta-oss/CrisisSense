@@ -85,7 +85,7 @@ export default function SimulationLabPage() {
       </div>
 
       {/* Controls */}
-      <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-4">
+      <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label className="space-y-1 text-xs">
             <span className="text-[var(--text-muted)]">Disaster Scenario</span>
@@ -137,7 +137,7 @@ export default function SimulationLabPage() {
                   type="button"
                   disabled={stepIndex >= totalSteps}
                   onClick={handleStartOrResume}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white px-3 py-1.5 font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white px-4 py-1.5 font-medium shadow-sm"
                 >
                   <Play className="h-3.5 w-3.5" />
                   <span>{stepIndex === 0 ? 'Start Simulation' : 'Resume'}</span>
@@ -146,7 +146,7 @@ export default function SimulationLabPage() {
                 <button
                   type="button"
                   onClick={handlePause}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 hover:bg-amber-500 text-white px-4 py-1.5 font-medium shadow-sm"
                 >
                   <Pause className="h-3.5 w-3.5" />
                   <span>Pause</span>
@@ -156,7 +156,7 @@ export default function SimulationLabPage() {
                 type="button"
                 disabled={running || stepIndex >= totalSteps}
                 onClick={() => runNextStep(stepIndex)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] px-3 py-1.5 hover:bg-[var(--bg-muted)] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] px-4 py-1.5 hover:bg-[var(--bg-muted)] disabled:opacity-40"
               >
                 <StepForward className="h-3.5 w-3.5" />
                 <span>Step Forward</span>
@@ -164,7 +164,7 @@ export default function SimulationLabPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-md border border-red-500/40 text-red-400 px-3 py-1.5 hover:bg-red-500/10"
+                className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 text-red-400 px-4 py-1.5 hover:bg-red-500/25"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>{t.actions.resetSimulation}</span>
@@ -175,7 +175,7 @@ export default function SimulationLabPage() {
       </section>
 
       {/* Synthetic Incident Stream */}
-      <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+      <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold">Simulated Triage Stream ({simIncidents.length})</h2>
           <span className="text-[11px] text-[var(--text-muted)]">Isolated from operational queue</span>

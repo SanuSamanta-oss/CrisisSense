@@ -394,7 +394,7 @@ export function IncidentReviewDrawer({
                   type="button"
                   disabled={busy}
                   onClick={handleConfirm}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 text-xs font-medium disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 text-xs font-medium disabled:opacity-50 shadow-sm"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>Confirm</span>
@@ -403,7 +403,7 @@ export function IncidentReviewDrawer({
                   type="button"
                   disabled={busy}
                   onClick={() => setEditMode(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] px-3 py-1.5 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] px-4 py-1.5 text-xs font-medium"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                   <span>Edit Fields</span>
@@ -412,7 +412,7 @@ export function IncidentReviewDrawer({
                   type="button"
                   disabled={busy}
                   onClick={() => setRejectMode(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20 px-3 py-1.5 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 text-red-400 hover:bg-red-500/25 px-4 py-1.5 text-xs font-medium"
                 >
                   <XCircle className="h-3.5 w-3.5" />
                   <span>Reject</span>
@@ -426,7 +426,7 @@ export function IncidentReviewDrawer({
                   type="button"
                   disabled={busy}
                   onClick={handleSaveEdit}
-                  className="rounded-md bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 text-xs font-medium disabled:opacity-50"
+                  className="rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 text-xs font-medium disabled:opacity-50"
                 >
                   Save Edits & Verify
                 </button>

@@ -39,7 +39,7 @@ export default function CommandCenterPage() {
   const priorityCounts = [
     { name: 'Critical', count: critical, color: '#ef4444' },
     { name: 'High', count: high, color: '#f59e0b' },
-    { name: 'Medium', count: incidents.filter((i) => i.priority === 'medium').length, color: '#3b82f6' },
+    { name: 'Medium', count: incidents.filter((i) => i.priority === 'medium').length, color: '#10b981' },
     { name: 'Low', count: incidents.filter((i) => i.priority === 'low').length, color: '#64748b' },
   ];
 
@@ -68,12 +68,12 @@ export default function CommandCenterPage() {
   };
 
   const metricCards = [
-    { label: t.metrics.totalReports, value: total, icon: FileText, tone: 'text-blue-400' },
+    { label: t.metrics.totalReports, value: total, icon: FileText, tone: 'text-emerald-400' },
     { label: t.metrics.criticalIncidents, value: critical, icon: AlertOctagon, tone: 'text-red-400' },
     { label: t.metrics.highPriority, value: high, icon: AlertTriangle, tone: 'text-amber-400' },
     { label: t.metrics.needsVerification, value: needsVerification, icon: ShieldAlert, tone: 'text-amber-400' },
     { label: t.metrics.verifiedIncidents, value: verified, icon: CheckCircle2, tone: 'text-emerald-400' },
-    { label: t.metrics.resolvedIncidents, value: resolved, icon: Clock, tone: 'text-slate-400' },
+    { label: t.metrics.resolvedIncidents, value: resolved, icon: Clock, tone: 'text-[var(--text-muted)]' },
   ];
 
   return (
@@ -86,14 +86,14 @@ export default function CommandCenterPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/simulation"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] px-3 py-1.5 text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] px-4 py-2 text-xs font-medium shadow-sm transition-colors"
           >
             <span>Open Simulation Lab</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
           <Link
             href="/incidents"
-            className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 text-xs font-medium shadow-sm transition-colors"
           >
             <span>Open Priority Queue</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export default function CommandCenterPage() {
           return (
             <div
               key={card.label}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 flex flex-col justify-between gap-2"
+              className="rounded-2xl bg-[var(--bg-surface)] p-4 shadow-sm flex flex-col justify-between gap-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-[var(--text-secondary)] leading-tight">
@@ -123,23 +123,23 @@ export default function CommandCenterPage() {
       </div>
 
       {/* Quick Intake Bar */}
-      <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+      <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold">Incoming Citizen Report Intake</h2>
           <VoiceInput onTranscriptReady={(text) => setQuickMsg(text)} />
         </div>
-        <form onSubmit={handleQuickSubmit} className="flex flex-col sm:flex-row gap-2">
+        <form onSubmit={handleQuickSubmit} className="flex flex-col sm:flex-row gap-2.5">
           <input
             type="text"
             value={quickMsg}
             onChange={(e) => setQuickMsg(e.target.value)}
             placeholder="Paste or dictate citizen emergency message (English, Hindi, Bengali, Hinglish, Banglish)..."
-            className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
+            className="flex-1 rounded-full bg-[var(--bg-elevated)] px-4 py-2.5 text-sm"
           />
           <button
             type="submit"
             disabled={submitting || quickMsg.trim().length < 3}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white px-4 py-2 text-sm font-medium shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white px-5 py-2.5 text-sm font-medium shrink-0 shadow-sm"
           >
             <Send className="h-3.5 w-3.5" />
             <span>{submitting ? 'Processing...' : t.actions.submitReport}</span>
@@ -151,16 +151,16 @@ export default function CommandCenterPage() {
       {/* Main Grid: Live Feed + Priority Overview */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
         {/* A. Live Incident Feed */}
-        <section className="xl:col-span-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+        <section className="xl:col-span-2 rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Live Incident Feed</h2>
-            <Link href="/incidents" className="text-xs text-blue-400 hover:underline">
+            <Link href="/incidents" className="text-xs text-emerald-400 hover:underline">
               View full queue
             </Link>
           </div>
 
           {incidents.length === 0 ? (
-            <div className="rounded-md border border-dashed border-[var(--border-strong)] p-8 text-center text-xs text-[var(--text-muted)]">
+            <div className="rounded-2xl bg-[var(--bg-elevated)] p-8 text-center text-xs text-[var(--text-muted)]">
               No operational reports ingested yet. Submit a citizen message above or run a synthetic scenario in the Simulation Lab.
             </div>
           ) : (
@@ -169,7 +169,7 @@ export default function CommandCenterPage() {
                 <div
                   key={inc.id}
                   onClick={() => setSelected(inc)}
-                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] p-3.5 cursor-pointer transition-colors space-y-2"
+                  className="rounded-2xl bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] p-4 cursor-pointer transition-colors space-y-2"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -198,7 +198,7 @@ export default function CommandCenterPage() {
 
         {/* B. Priority Overview + C. Timeline */}
         <div className="space-y-5">
-          <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+          <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
             <h2 className="text-sm font-semibold">Priority Overview</h2>
             <div className="space-y-2.5">
               {priorityCounts.map((p) => {
@@ -221,14 +221,14 @@ export default function CommandCenterPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+          <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
             <h2 className="text-sm font-semibold">Incident Activity Timeline</h2>
             {events.length === 0 ? (
               <p className="text-xs text-[var(--text-muted)]">No incident events recorded yet.</p>
             ) : (
               <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                 {events.slice(0, 8).map((ev) => (
-                  <div key={ev.id} className="border-l-2 border-blue-500/40 pl-3 py-0.5 text-xs">
+                  <div key={ev.id} className="border-l-2 border-emerald-500/40 pl-3 py-0.5 text-xs">
                     <div className="text-[var(--text-primary)]">{ev.summary}</div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       {ev.actor_label} • {formatRelativeTime(ev.created_at)}
@@ -243,7 +243,7 @@ export default function CommandCenterPage() {
 
       {/* D. Operational Intelligence & E. Latest Operator Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+        <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
           <h2 className="text-sm font-semibold">Operational Intelligence (Stored Records)</h2>
           {incidents.length === 0 ? (
             <p className="text-xs text-[var(--text-muted)] py-8 text-center">
@@ -258,7 +258,7 @@ export default function CommandCenterPage() {
                     <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={24} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" fill="#10b981" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -269,9 +269,9 @@ export default function CommandCenterPage() {
                     <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={24} />
                     <Tooltip />
-                    <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+                    <Bar dataKey="count" radius={[8, 8, 0, 0]}>
                       {langData.map((_, idx) => (
-                        <Cell key={idx} fill="#10b981" />
+                        <Cell key={idx} fill="#34d399" />
                       ))}
                     </Bar>
                   </BarChart>
@@ -281,10 +281,10 @@ export default function CommandCenterPage() {
           )}
         </section>
 
-        <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+        <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Latest Operator Actions</h2>
-            <Link href="/activity" className="text-xs text-blue-400 hover:underline">
+            <Link href="/activity" className="text-xs text-emerald-400 hover:underline">
               Full audit trail
             </Link>
           </div>
@@ -297,7 +297,7 @@ export default function CommandCenterPage() {
               {verificationDiffs.slice(0, 6).map((diff) => (
                 <div
                   key={diff.id}
-                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 text-xs flex items-center justify-between gap-2"
+                  className="rounded-xl bg-[var(--bg-elevated)] p-3 text-xs flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <span className="font-semibold uppercase">{diff.action_type}</span>{' '}
