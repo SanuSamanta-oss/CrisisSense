@@ -18,6 +18,7 @@ import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 
 import { useCrisis } from '@/components/providers/crisis-provider';
 import { PriorityBadge, ProcessingStatusBadge, VerificationBadge } from '@/components/ui/badges';
 import { IncidentReviewDrawer } from '@/components/incidents/review-drawer';
+import { DailyResolutionTracker } from '@/components/dashboard/daily-resolution-tracker';
 import { VoiceInput } from '@/components/incidents/voice-input';
 import { formatRelativeTime } from '@/lib/utils';
 import type { IncidentRecord } from '@/types/crisis';
@@ -208,6 +209,9 @@ export default function CommandCenterPage() {
           </div>
         )}
       </section>
+
+      {/* Dedicated Daily Help & Resolution Tracker */}
+      <DailyResolutionTracker incidents={incidents} onSelectIncident={(inc) => setSelected(inc)} />
 
       {/* Main Grid: Live Feed + Priority Overview */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">

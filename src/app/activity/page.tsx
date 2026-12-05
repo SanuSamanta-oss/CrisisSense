@@ -3,10 +3,11 @@
 import React from 'react';
 import { Activity, Shield } from 'lucide-react';
 import { useCrisis } from '@/components/providers/crisis-provider';
+import { DailyResolutionTracker } from '@/components/dashboard/daily-resolution-tracker';
 import { formatRelativeTime } from '@/lib/utils';
 
 export default function OperatorActivityPage() {
-  const { verificationDiffs, auditLogs, t } = useCrisis();
+  const { incidents, verificationDiffs, auditLogs, t } = useCrisis();
 
   return (
     <div className="space-y-6">
@@ -16,6 +17,8 @@ export default function OperatorActivityPage() {
           Immutable audit trail of operator confirmations, field corrections, rejections, merges, and system configuration changes.
         </p>
       </div>
+
+      <DailyResolutionTracker incidents={incidents} />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
