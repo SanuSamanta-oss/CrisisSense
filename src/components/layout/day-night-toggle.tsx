@@ -22,7 +22,7 @@ export function DayNightToggle({
       aria-label="Toggle theme"
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       className={cn(
-        'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors duration-300 overflow-hidden shadow-inner',
+        'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-300 shadow-inner',
         isDark
           ? 'bg-gradient-to-b from-[#23398c] to-[#334DAF]'
           : 'bg-gradient-to-b from-[#5c84c4] to-[#7096D1]'
@@ -57,13 +57,13 @@ export function DayNightToggle({
         </span>
       </motion.span>
 
-      {/* Sliding Sun / Moon Orb (48px track - 4px padding - 24px orb = 20px travel) */}
+      {/* Sliding Sun / Moon Orb (48px track - 8px padding - 20px orb = 20px travel, 4px margin all around) */}
       <motion.span
         initial={false}
         animate={{ x: isDark ? 20 : 0 }}
         transition={{ type: 'spring', stiffness: 360, damping: 24, mass: 0.7 }}
         className={cn(
-          'relative z-10 h-6 w-6 rounded-full shadow-md flex items-center justify-center',
+          'relative z-10 h-5 w-5 rounded-full shadow-md flex items-center justify-center',
           isDark
             ? 'bg-gradient-to-br from-[#FEF08A] to-[#F59E0B]/80'
             : 'bg-gradient-to-br from-[#FDE047] to-[#F59E0B]'
@@ -76,8 +76,8 @@ export function DayNightToggle({
           className="relative h-full w-full rounded-full"
           aria-hidden="true"
         >
-          <span className="absolute top-1.5 left-1.5 h-1.5 w-1.5 rounded-full bg-[#B45309]/25" />
-          <span className="absolute bottom-1.5 right-1.5 h-1 w-1 rounded-full bg-[#B45309]/25" />
+          <span className="absolute top-1 left-1 h-1.5 w-1.5 rounded-full bg-[#B45309]/25" />
+          <span className="absolute bottom-1 right-1 h-1 w-1 rounded-full bg-[#B45309]/25" />
         </motion.span>
       </motion.span>
     </button>
