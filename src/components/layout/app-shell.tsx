@@ -16,6 +16,7 @@ import {
   Globe,
   LayoutDashboard,
   ListChecks,
+  LogOut,
   MapPin,
   Menu,
   PackageCheck,
@@ -46,6 +47,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     isOnline,
     isAuthenticated,
     authChecked,
+    signOut,
     settings,
     syncOfflineDrafts,
   } = useCrisis();
@@ -441,15 +443,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {/* Day / Night Toggle */}
               <DayNightToggle theme={theme} onToggle={toggleTheme} />
 
-              {/* Operator Profile / Sign In Link */}
-              <Link
-                href="/login"
-                title="Operator Sign In / Switch Account"
-                className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] shadow-sm px-3 py-1.5 text-xs transition-colors"
-              >
-                <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="font-medium">{settings?.operator_name || 'Operator-01'}</span>
-              </Link>
+              {/* Operator Profile & Sign Out */}
+              <div className="hidden sm:flex items-center gap-1.5">
+                <Link
+                  href="/login"
+                  title="Operator Account"
+                  className="flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] shadow-sm px-3 py-1.5 text-xs transition-colors"
+                >
+                  <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
+                  <span className="font-medium">{settings?.operator_name || 'Operator-01'}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  title="Sign out"
+                  aria-label="Sign out"
+                  className="h-8 w-8 rounded-full bg-[var(--bg-elevated)] hover:bg-red-500/20 text-[var(--text-secondary)] hover:text-red-400 shadow-sm flex items-center justify-center transition-colors"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
           </header>
 

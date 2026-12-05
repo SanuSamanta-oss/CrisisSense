@@ -109,7 +109,19 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
 
     const checkAuth = async () => {
       let authed = localAuthed;
-      if (isSupabaseConfigured()) {
+      try {
+        const res = await fetch('/api/auth/session', { cache: 'no-store' });
+        if (res.ok) {
+          const sess = await res.json();
+          if (sess.authenticated) {
+            authed = true;
+            localStorage.setItem('crisissense_authed', 'true');
+          }
+        }
+      } catch {
+        // Ignore network error
+      }
+      if (!authed && isSupabaseConfigured()) {
         const sb = createSupabaseBrowserClient();
         if (sb) {
           const { data } = await sb.auth.getSession();
@@ -379,6 +391,7 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
   const signOut = useCallback(async () => {
     localStorage.removeItem('crisissense_authed');
     setIsAuthenticated(false);
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     if (isSupabaseConfigured()) {
       const sb = createSupabaseBrowserClient();
       if (sb) await sb.auth.signOut();

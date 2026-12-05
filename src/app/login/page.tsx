@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { ArrowLeft, Lock, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Lock, Mail, Phone, ShieldCheck, User } from 'lucide-react';
 import { createSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { useCrisis } from '@/components/providers/crisis-provider';
 import { DayNightToggle } from '@/components/layout/day-night-toggle';
@@ -21,6 +21,7 @@ export default function LoginPage() {
   const [mode, setMode] = useState<AuthMode>('signin');
   const [method, setMethod] = useState<AuthMethod>('email');
 
+  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
@@ -45,32 +46,32 @@ export default function LoginPage() {
       setErrorMsg('Please enter a valid email and a password of at least 6 characters.');
       return;
     }
-
-    setLoading(true);
-    const supabase = createSupabaseBrowserClient();
-
-    if (!supabase || !isSupabaseConfigured()) {
-      // Prototype mode fallback when Supabase Auth is not configured
-      await updateSettings({ operator_name: email.split('@')[0] || 'Operator-01' });
-      markAuthenticated();
-      setStatusMsg('Signed in (Prototype Operator Session). Redirecting...');
-      setLoading(false);
-      setTimeout(() => router.push('/'), 400);
+    if (mode === 'signup' && displayName.trim().length < 2) {
+      setErrorMsg('Please enter your name (at least 2 characters) to sign up.');
       return;
     }
 
+    setLoading(true);
     try {
-      if (mode === 'signin') {
-        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-        if (error) throw error;
-        await updateSettings({ operator_name: email.split('@')[0] });
-        markAuthenticated();
-        router.push('/');
-      } else {
-        const { error } = await supabase.auth.signUp({ email: email.trim(), password });
-        if (error) throw error;
-        setStatusMsg('Account created. Check your inbox to verify your email before signing in.');
+      const endpoint = mode === 'signup' ? '/api/auth/signup' : '/api/auth/login';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          display_name: displayName.trim(),
+          email: email.trim(),
+          password,
+          remember_me: rememberMe,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Authentication failed.');
       }
+      await updateSettings({ operator_name: data.user?.display_name || email.split('@')[0] });
+      markAuthenticated();
+      setStatusMsg(mode === 'signup' ? 'Account created! Entering Command Center...' : 'Signed in! Redirecting...');
+      setTimeout(() => router.push('/'), 350);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Authentication failed.');
     } finally {
@@ -278,6 +279,31 @@ export default function LoginPage() {
                   onSubmit={handleEmailAuth}
                   className="space-y-3.5"
                 >
+                  <AnimatePresence initial={false}>
+                    {mode === 'signup' && (
+                      <motion.label
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="block space-y-1 text-xs overflow-hidden"
+                      >
+                        <span className="font-medium text-[var(--text-secondary)]">Full Name</span>
+                        <div className="relative">
+                          <User className="h-4 w-4 absolute left-3.5 top-3 text-[var(--text-muted)]" />
+                          <input
+                            type="text"
+                            value={displayName}
+                            onChange={(e) => setDisplayName(e.target.value)}
+                            placeholder="Operator Name"
+                            className="w-full rounded-full bg-[var(--bg-elevated)] pl-10 pr-4 py-2.5 text-sm"
+                            required={mode === 'signup'}
+                          />
+                        </div>
+                      </motion.label>
+                    )}
+                  </AnimatePresence>
+
                   <label className="block space-y-1 text-xs">
                     <span className="font-medium text-[var(--text-secondary)]">Email Address</span>
                     <div className="relative">
