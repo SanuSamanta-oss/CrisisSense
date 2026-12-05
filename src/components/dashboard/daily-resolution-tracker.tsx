@@ -52,27 +52,30 @@ export function DailyResolutionTracker({
       byDate.set(dStr, list);
     }
 
-    const totalDays = WEEKS * DAYS_PER_WEEK;
-    const cols: DayCell[][] = [];
-    let currentCol: DayCell[] = [];
+    const mondayOffset = (baseDate.getDay() + 6) % 7; // 0 = Mon .. 6 = Sun
+    const currentWeekMonday = new Date(baseDate);
+    currentWeekMonday.setDate(baseDate.getDate() - mondayOffset);
+    const startMonday = new Date(currentWeekMonday);
+    startMonday.setDate(currentWeekMonday.getDate() - (WEEKS - 1) * DAYS_PER_WEEK);
 
-    for (let offset = totalDays - 1; offset >= 0; offset--) {
-      const d = new Date(baseDate);
-      d.setDate(baseDate.getDate() - offset);
-      const key = d.toISOString().slice(0, 10);
-      const items = byDate.get(key) || [];
-      currentCol.push({
-        dateKey: key,
-        label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }),
-        count: items.length,
-        incidents: items,
-      });
-      if (currentCol.length === DAYS_PER_WEEK) {
-        cols.push(currentCol);
-        currentCol = [];
+    const cols: DayCell[][] = [];
+    for (let w = 0; w < WEEKS; w++) {
+      const col: DayCell[] = [];
+      for (let dIdx = 0; dIdx < DAYS_PER_WEEK; dIdx++) {
+        const d = new Date(startMonday);
+        d.setDate(startMonday.getDate() + w * DAYS_PER_WEEK + dIdx);
+        if (d > baseDate) break;
+        const key = d.toISOString().slice(0, 10);
+        const items = byDate.get(key) || [];
+        col.push({
+          dateKey: key,
+          label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }),
+          count: items.length,
+          incidents: items,
+        });
       }
+      if (col.length > 0) cols.push(col);
     }
-    if (currentCol.length > 0) cols.push(currentCol);
 
     return {
       columns: cols,
@@ -140,14 +143,12 @@ export function DailyResolutionTracker({
       <div className="overflow-x-auto pb-1">
         <div className="inline-flex items-start gap-2 min-w-full">
           {/* Day of Week Labels */}
-          <div className="grid grid-rows-7 gap-1.5 text-[10px] font-medium text-[var(--text-muted)] pr-1 pt-0.5 select-none">
-            <span>M</span>
-            <span className="opacity-0">T</span>
-            <span>W</span>
-            <span className="opacity-0">T</span>
-            <span>F</span>
-            <span className="opacity-0">S</span>
-            <span>S</span>
+          <div className="grid grid-rows-7 gap-1.5 text-[10px] font-medium text-[var(--text-secondary)] pr-1.5 select-none">
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+              <span key={day} className="h-3.5 sm:h-4 flex items-center leading-none">
+                {day}
+              </span>
+            ))}
           </div>
 
           {/* 20 Weeks × 7 Days Matrix */}
