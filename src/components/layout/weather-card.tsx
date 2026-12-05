@@ -116,14 +116,7 @@ export function SidebarWeatherCard() {
   const displayFeelsLike = selectedIdx === 0 ? weather.feelsLike : activeDay?.tempMax ?? null;
   const displayHigh = activeDay?.tempMax ?? null;
   const displayLow = activeDay?.tempMin ?? null;
-  const displayDate =
-    activeDay?.dateStr ||
-    new Date().toLocaleDateString('en-US', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    });
+  const displayDate = activeDay?.dateStr || 'Forecast';
 
   const activeWeatherCode = selectedIdx === 0 ? weather.weatherCode : activeDay?.weatherCode ?? 0;
 
