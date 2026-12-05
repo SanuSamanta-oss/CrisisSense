@@ -19,17 +19,16 @@ import {
   ListChecks,
   MapPin,
   Menu,
-  Moon,
   PackageCheck,
   Settings,
   ShieldCheck,
-  Sun,
   UserCheck,
   WifiOff,
   X,
 } from 'lucide-react';
 import { useCrisis } from '@/components/providers/crisis-provider';
 import { SidebarWeatherCard } from '@/components/layout/weather-card';
+import { DayNightToggle } from '@/components/layout/day-night-toggle';
 import type { UiLocale } from '@/lib/i18n/translations';
 import { cn } from '@/lib/utils';
 
@@ -383,20 +382,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
               </div>
 
-              {/* Theme Toggle */}
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="h-9 w-9 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] flex items-center justify-center"
-                aria-label="Toggle theme"
-                title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-4 w-4 text-amber-400" />
-                ) : (
-                  <Moon className="h-4 w-4 text-emerald-800" />
-                )}
-              </button>
+              {/* Day / Night Toggle */}
+              <DayNightToggle theme={theme} onToggle={toggleTheme} />
 
               {/* Operator Profile */}
               <div className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] px-3 py-1.5 text-xs">
