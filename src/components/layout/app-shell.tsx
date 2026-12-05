@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, LayoutGroup, motion, MotionConfig } from 'motion/react';
@@ -8,11 +8,10 @@ import {
   Activity,
   BarChart3,
   Bell,
-  Bot,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Cpu,
-  Database,
   FlaskConical,
   Globe,
   LayoutDashboard,
@@ -40,7 +39,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     locale,
     setLocale,
     t,
-    health,
     incidents,
     offlineDrafts,
     isOnline,
@@ -51,6 +49,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   const criticalCount = incidents.filter(
     (i) => i.priority === 'critical' && i.resolution_status !== 'resolved' && i.resolution_status !== 'rejected'
@@ -70,13 +80,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: '/settings', label: t.nav.controlsSettings, icon: Settings },
   ];
 
-  const aiLabel = !settings?.ai_enabled
-    ? t.status.aiPaused
-    : health?.ai.configured && health.ai.circuit_state === 'closed'
-      ? t.status.aiReady
-      : t.status.aiUnavailable;
-
-  const aiHealthy = Boolean(settings?.ai_enabled && health?.ai.configured && health.ai.circuit_state === 'closed');
+  const languageOptions: Array<{ code: UiLocale; label: string }> = [
+    { code: 'en', label: 'English' },
+    { code: 'hi', label: 'हिन्दी' },
+    { code: 'bn', label: 'বাংলা' },
+  ];
+  const currentLanguageLabel = languageOptions.find((l) => l.code === locale)?.label || 'English';
 
   return (
     <MotionConfig reducedMotion={settings?.reduced_motion ? 'always' : 'user'}>
@@ -289,27 +298,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
               </div>
 
-              <div
-                className="hidden md:flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3 py-1.5 text-xs text-[var(--text-secondary)]"
-                title="Real database connection status"
-              >
-                <Database className="h-3.5 w-3.5 text-emerald-400" />
-                <span>{health?.database.configured ? t.status.dbSupabase : t.status.dbPrototype}</span>
-              </div>
-
-              <div
-                className={cn(
-                  'hidden md:flex items-center gap-1.5 rounded-full shadow-sm px-3 py-1.5 text-xs',
-                  aiHealthy
-                    ? 'bg-emerald-500/15 text-emerald-400'
-                    : 'bg-amber-500/15 text-amber-400'
-                )}
-                title={health?.ai.last_error || 'Server-side Gemini status'}
-              >
-                <Bot className="h-3.5 w-3.5" />
-                <span>{aiLabel}</span>
-              </div>
-
               {!isOnline && (
                 <div className="flex items-center gap-1.5 rounded-full bg-red-500/15 px-3 py-1.5 text-xs text-red-400">
                   <WifiOff className="h-3.5 w-3.5" />
@@ -329,19 +317,68 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </button>
               )}
 
-              {/* Language Selector */}
-              <div className="flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3 py-1.5 hover:bg-[var(--bg-muted)] transition-colors">
-                <Globe className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                <select
+              {/* Smooth Sliding Language Selector */}
+              <div ref={langRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setLangOpen((o) => !o)}
                   aria-label="Interface language"
-                  value={locale}
-                  onChange={(e) => setLocale(e.target.value as UiLocale)}
-                  className="bg-transparent text-xs font-medium"
+                  aria-expanded={langOpen}
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition-colors"
                 >
-                  <option value="en" className="bg-[var(--bg-surface)]">English</option>
-                  <option value="hi" className="bg-[var(--bg-surface)]">हिन्दी</option>
-                  <option value="bn" className="bg-[var(--bg-surface)]">বাংলা</option>
-                </select>
+                  <Globe className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                  <span>{currentLanguageLabel}</span>
+                  <motion.span
+                    animate={{ rotate: langOpen ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-flex"
+                  >
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                  </motion.span>
+                </button>
+
+                <AnimatePresence>
+                  {langOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute right-0 mt-2 w-36 rounded-2xl bg-[var(--bg-surface)] shadow-2xl p-1.5 z-50 space-y-1"
+                    >
+                      <LayoutGroup id="lang-menu">
+                        {languageOptions.map((opt) => {
+                          const selected = opt.code === locale;
+                          return (
+                            <button
+                              key={opt.code}
+                              type="button"
+                              onClick={() => {
+                                setLocale(opt.code);
+                                setLangOpen(false);
+                              }}
+                              className={cn(
+                                'relative w-full text-left rounded-full px-3 py-1.5 text-xs font-medium z-10 transition-colors',
+                                selected
+                                  ? 'text-[#F9FBFF]'
+                                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+                              )}
+                            >
+                              {selected && (
+                                <motion.span
+                                  layoutId="lang-active-pill"
+                                  transition={{ type: 'spring', stiffness: 280, damping: 26 }}
+                                  className="absolute inset-0 rounded-full bg-[#334DAF] -z-10 shadow-sm"
+                                />
+                              )}
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </LayoutGroup>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Notifications */}
