@@ -21,22 +21,22 @@ import type {
 export function PriorityBadge({ priority }: { priority: PriorityLevel }) {
   const styles: Record<PriorityLevel, { cls: string; Icon: React.ElementType; label: string }> = {
     critical: {
-      cls: 'bg-red-500/15 text-red-400 font-semibold',
+      cls: 'bg-red-500/15 text-[var(--status-red)] font-semibold',
       Icon: AlertOctagon,
       label: 'CRITICAL',
     },
     high: {
-      cls: 'bg-amber-500/15 text-amber-400 font-semibold',
+      cls: 'bg-amber-500/15 text-[var(--status-amber)] font-semibold',
       Icon: AlertTriangle,
       label: 'HIGH',
     },
     medium: {
-      cls: 'bg-emerald-500/15 text-emerald-400 font-medium',
+      cls: 'bg-emerald-500/15 text-[var(--status-emerald)] font-medium',
       Icon: Info,
       label: 'MEDIUM',
     },
     low: {
-      cls: 'bg-slate-500/15 text-slate-400 font-medium',
+      cls: 'bg-slate-500/15 text-[var(--status-slate)] font-medium',
       Icon: Clock,
       label: 'LOW',
     },
@@ -60,22 +60,22 @@ export function PriorityBadge({ priority }: { priority: PriorityLevel }) {
 export function VerificationBadge({ status }: { status: HumanVerificationStatus }) {
   const map: Record<HumanVerificationStatus, { cls: string; Icon: React.ElementType; label: string }> = {
     needs_verification: {
-      cls: 'bg-amber-500/15 text-amber-400',
+      cls: 'bg-amber-500/15 text-[var(--status-amber)]',
       Icon: ShieldAlert,
       label: 'Needs Review',
     },
     operator_verified: {
-      cls: 'bg-emerald-500/15 text-emerald-400',
+      cls: 'bg-emerald-500/15 text-[var(--status-emerald)]',
       Icon: CheckCircle2,
       label: 'Verified',
     },
     edited_and_verified: {
-      cls: 'bg-emerald-500/15 text-emerald-400',
+      cls: 'bg-emerald-500/15 text-[var(--status-emerald)]',
       Icon: CheckCircle2,
       label: 'Edited & Verified',
     },
     rejected: {
-      cls: 'bg-red-500/15 text-red-400',
+      cls: 'bg-red-500/15 text-[var(--status-red)]',
       Icon: XCircle,
       label: 'Rejected',
     },
@@ -102,15 +102,15 @@ export function LocationStatusBadge({ status }: { status: LocationVerificationSt
       label: 'Location Missing',
     },
     extracted: {
-      cls: 'bg-amber-500/15 text-amber-400',
+      cls: 'bg-amber-500/15 text-[var(--status-amber)]',
       label: 'AI Extracted (Unverified)',
     },
     device_gps: {
-      cls: 'bg-red-500/15 text-red-400 font-semibold',
+      cls: 'bg-red-500/15 text-[var(--status-red)] font-semibold',
       label: 'Live Device GPS',
     },
     operator_verified: {
-      cls: 'bg-emerald-500/15 text-emerald-400',
+      cls: 'bg-emerald-500/15 text-[var(--status-emerald)]',
       label: 'Operator Verified Pin',
     },
   };
@@ -136,7 +136,7 @@ export function ProcessingStatusBadge({ status }: { status: ProcessingStatus }) 
       className={cn(
         'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap',
         isErr
-          ? 'bg-red-500/15 text-red-400'
+          ? 'bg-red-500/15 text-[var(--status-red)]'
           : 'bg-[var(--bg-muted)] text-[var(--text-secondary)]'
       )}
     >

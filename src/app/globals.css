@@ -18,6 +18,11 @@
   --accent-red: #ef4444;
   --accent-amber: #f59e0b;
   --accent-green: #10b981;
+  --status-red: #fca5a5;
+  --status-amber: #fcd34d;
+  --status-emerald: #6ee7b7;
+  --status-blue: #93c5fd;
+  --status-slate: #cbd5e1;
   color-scheme: dark;
 }
 
@@ -38,6 +43,11 @@
   --accent-red: #dc2626;
   --accent-amber: #d97706;
   --accent-green: #059669;
+  --status-red: #b91c1c;
+  --status-amber: #b45309;
+  --status-emerald: #047857;
+  --status-blue: #1d4ed8;
+  --status-slate: #334155;
   color-scheme: light;
 }
 
@@ -103,6 +113,30 @@
     outline: none;
     box-shadow: none;
   }
+}
+
+/* High-contrast semantic text overrides for Light Theme */
+[data-theme="light"] .text-amber-300,
+[data-theme="light"] .text-amber-400 {
+  color: #b45309;
+}
+
+[data-theme="light"] .text-emerald-300,
+[data-theme="light"] .text-emerald-400 {
+  color: #047857;
+}
+
+[data-theme="light"] .text-red-300,
+[data-theme="light"] .text-red-400 {
+  color: #b91c1c;
+}
+
+[data-theme="light"] .text-blue-400 {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .text-slate-400 {
+  color: #334155;
 }
 
 /* Custom subtle scrollbars */
