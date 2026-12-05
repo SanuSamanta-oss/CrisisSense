@@ -22,10 +22,10 @@ export function DayNightToggle({
       aria-label="Toggle theme"
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       className={cn(
-        'relative block h-7 w-12 shrink-0 rounded-full transition-colors duration-300 shadow-inner',
+        'relative flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-300 shadow-inner',
         isDark
-          ? 'bg-gradient-to-b from-[#23398c] to-[#334DAF]'
-          : 'bg-gradient-to-b from-[#5c84c4] to-[#7096D1]'
+          ? 'justify-end bg-gradient-to-b from-[#23398c] to-[#334DAF]'
+          : 'justify-start bg-gradient-to-b from-[#5c84c4] to-[#7096D1]'
       )}
     >
       {/* Night Stars */}
@@ -53,13 +53,12 @@ export function DayNightToggle({
         <span className="absolute bottom-1.5 right-0.5 h-1.5 w-2 rounded-full bg-[#F9FBFF]/95" />
       </motion.span>
 
-      {/* Sliding Sun / Moon Orb: 20px orb, exact 4px inset on all sides */}
+      {/* Sliding Sun / Moon Orb */}
       <motion.span
-        initial={false}
-        animate={{ left: isDark ? 'calc(100% - 24px)' : '4px' }}
-        transition={{ type: 'spring', stiffness: 360, damping: 24, mass: 0.7 }}
+        layout
+        transition={{ type: 'spring', stiffness: 360, damping: 26, mass: 0.7 }}
         className={cn(
-          'absolute top-1 z-10 h-5 w-5 rounded-full shadow-md block',
+          'relative z-10 h-5 w-5 rounded-full shadow-md block shrink-0',
           isDark
             ? 'bg-gradient-to-br from-[#FEF08A] to-[#F59E0B]/80'
             : 'bg-gradient-to-br from-[#FDE047] to-[#F59E0B]'
