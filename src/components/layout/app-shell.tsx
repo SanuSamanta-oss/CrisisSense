@@ -28,7 +28,7 @@ import {
 import { useCrisis } from '@/components/providers/crisis-provider';
 import { SidebarWeatherCard } from '@/components/layout/weather-card';
 import { DayNightToggle } from '@/components/layout/day-night-toggle';
-import type { UiLocale } from '@/lib/i18n/translations';
+import { LANGUAGE_OPTIONS, type UiLocale } from '@/lib/i18n/translations';
 import { cn } from '@/lib/utils';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -80,12 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: '/settings', label: t.nav.controlsSettings, icon: Settings },
   ];
 
-  const languageOptions: Array<{ code: UiLocale; label: string }> = [
-    { code: 'en', label: 'English' },
-    { code: 'hi', label: 'हिन्दी' },
-    { code: 'bn', label: 'বাংলা' },
-  ];
-  const currentLanguageLabel = languageOptions.find((l) => l.code === locale)?.label || 'English';
+  const currentLanguageLabel = LANGUAGE_OPTIONS.find((l) => l.code === locale)?.label || 'English';
 
   return (
     <MotionConfig reducedMotion={settings?.reduced_motion ? 'always' : 'user'}>
@@ -347,7 +342,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       className="absolute right-0 mt-2 w-36 rounded-2xl bg-[var(--bg-surface)] shadow-2xl p-1.5 z-50 space-y-1"
                     >
                       <LayoutGroup id="lang-menu">
-                        {languageOptions.map((opt) => {
+                        {LANGUAGE_OPTIONS.map((opt) => {
                           const selected = opt.code === locale;
                           return (
                             <button

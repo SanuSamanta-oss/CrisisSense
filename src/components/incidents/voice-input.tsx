@@ -22,7 +22,7 @@ export function VoiceInput({
 }) {
   const [supported, setSupported] = useState(false);
   const [recording, setRecording] = useState(false);
-  const [speechLang, setSpeechLang] = useState<'en-IN' | 'hi-IN' | 'bn-IN'>('en-IN');
+  const [speechLang, setSpeechLang] = useState<string>('en-IN');
   const [error, setError] = useState<string | null>(null);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
 
@@ -97,13 +97,18 @@ export function VoiceInput({
       <select
         aria-label="Voice dictation language"
         value={speechLang}
-        onChange={(e) => setSpeechLang(e.target.value as 'en-IN' | 'hi-IN' | 'bn-IN')}
+        onChange={(e) => setSpeechLang(e.target.value)}
         disabled={recording}
-        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-xs"
+        className="rounded-full bg-[var(--bg-elevated)] px-3 py-1.5 text-xs"
       >
         <option value="en-IN">Voice: English (IN)</option>
         <option value="hi-IN">Voice: Hindi (IN)</option>
         <option value="bn-IN">Voice: Bengali (IN)</option>
+        <option value="ta-IN">Voice: Tamil (IN)</option>
+        <option value="te-IN">Voice: Telugu (IN)</option>
+        <option value="mr-IN">Voice: Marathi (IN)</option>
+        <option value="es-ES">Voice: Spanish</option>
+        <option value="fr-FR">Voice: French</option>
       </select>
 
       <button
