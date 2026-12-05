@@ -109,12 +109,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion={settings?.reduced_motion ? 'always' : 'user'}>
       <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)] p-2 sm:p-3 gap-3">
-        {/* Floating Pill Blue-Gradient Desktop Sidebar */}
+        {/* Fixed Spacer for Desktop Sidebar so Main Column Never Overlaps */}
+        <motion.div
+          initial={false}
+          animate={{ width: collapsed ? 76 : 252 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 28, mass: 0.9 }}
+          className="hidden lg:block shrink-0"
+          aria-hidden="true"
+        />
+
+        {/* Fixed Pill Blue-Gradient Desktop Sidebar (Always Still on Scroll) */}
         <motion.aside
           initial={false}
           animate={{ width: collapsed ? 76 : 252 }}
           transition={{ type: 'spring', stiffness: 220, damping: 28, mass: 0.9 }}
-          className="hidden lg:flex flex-col shrink-0 rounded-[28px] sticky top-3 h-[calc(100vh-1.5rem)] z-30 select-none overflow-hidden shadow-xl"
+          className="hidden lg:flex flex-col rounded-[28px] fixed top-3 left-3 h-[calc(100vh-1.5rem)] z-30 select-none overflow-hidden shadow-xl"
           style={{
             background:
               theme === 'dark'
