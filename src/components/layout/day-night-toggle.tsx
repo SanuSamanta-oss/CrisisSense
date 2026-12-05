@@ -53,13 +53,13 @@ export function DayNightToggle({
         <span className="absolute bottom-1.5 right-0.5 h-1.5 w-2 rounded-full bg-[#F9FBFF]/95" />
       </motion.span>
 
-      {/* Sliding Sun / Moon Orb: 48px track, 20px orb, 4px inset on all sides */}
+      {/* Sliding Sun / Moon Orb: 20px orb, exact 4px inset on all sides */}
       <motion.span
         initial={false}
-        animate={{ x: isDark ? 20 : 0 }}
+        animate={{ left: isDark ? 'calc(100% - 24px)' : '4px' }}
         transition={{ type: 'spring', stiffness: 360, damping: 24, mass: 0.7 }}
         className={cn(
-          'absolute top-1 left-1 z-10 h-5 w-5 rounded-full shadow-md block',
+          'absolute top-1 z-10 h-5 w-5 rounded-full shadow-md block',
           isDark
             ? 'bg-gradient-to-br from-[#FEF08A] to-[#F59E0B]/80'
             : 'bg-gradient-to-br from-[#FDE047] to-[#F59E0B]'
