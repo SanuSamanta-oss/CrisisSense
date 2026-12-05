@@ -22,7 +22,7 @@ export function DayNightToggle({
       aria-label="Toggle theme"
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       className={cn(
-        'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-300 shadow-inner',
+        'relative block h-7 w-12 shrink-0 rounded-full transition-colors duration-300 shadow-inner',
         isDark
           ? 'bg-gradient-to-b from-[#23398c] to-[#334DAF]'
           : 'bg-gradient-to-b from-[#5c84c4] to-[#7096D1]'
@@ -33,14 +33,12 @@ export function DayNightToggle({
         initial={false}
         animate={{ opacity: isDark ? 1 : 0, x: isDark ? 0 : -4 }}
         transition={{ duration: 0.22 }}
-        className="pointer-events-none absolute left-1.5 inset-y-0 flex items-center"
+        className="pointer-events-none absolute left-1.5 top-1.5 h-4 w-4"
         aria-hidden="true"
       >
-        <span className="relative h-4 w-4">
-          <span className="absolute top-0.5 left-0.5 h-1 w-1 rounded-full bg-[#F9FBFF]" />
-          <span className="absolute top-2.5 left-2 h-0.5 w-0.5 rounded-full bg-[#E8F2FE]" />
-          <span className="absolute top-1 left-3 h-0.5 w-0.5 rounded-full bg-[#F9FBFF]" />
-        </span>
+        <span className="absolute top-0.5 left-0.5 h-1 w-1 rounded-full bg-[#F9FBFF]" />
+        <span className="absolute top-2.5 left-2 h-0.5 w-0.5 rounded-full bg-[#E8F2FE]" />
+        <span className="absolute top-1 left-3 h-0.5 w-0.5 rounded-full bg-[#F9FBFF]" />
       </motion.span>
 
       {/* Day Clouds */}
@@ -48,22 +46,20 @@ export function DayNightToggle({
         initial={false}
         animate={{ opacity: isDark ? 0 : 1, x: isDark ? 4 : 0 }}
         transition={{ duration: 0.22 }}
-        className="pointer-events-none absolute right-1.5 inset-y-0 flex items-center"
+        className="pointer-events-none absolute right-1.5 top-1.5 h-4 w-4"
         aria-hidden="true"
       >
-        <span className="relative h-3.5 w-4">
-          <span className="absolute bottom-0.5 right-0 h-1.5 w-3.5 rounded-full bg-[#F9FBFF]/90" />
-          <span className="absolute bottom-1 right-0.5 h-1.5 w-2 rounded-full bg-[#F9FBFF]/95" />
-        </span>
+        <span className="absolute bottom-0.5 right-0 h-1.5 w-3.5 rounded-full bg-[#F9FBFF]/90" />
+        <span className="absolute bottom-1.5 right-0.5 h-1.5 w-2 rounded-full bg-[#F9FBFF]/95" />
       </motion.span>
 
-      {/* Sliding Sun / Moon Orb (48px track - 8px padding - 20px orb = 20px travel, 4px margin all around) */}
+      {/* Sliding Sun / Moon Orb: 48px track, 20px orb, 4px inset on all sides */}
       <motion.span
         initial={false}
         animate={{ x: isDark ? 20 : 0 }}
         transition={{ type: 'spring', stiffness: 360, damping: 24, mass: 0.7 }}
         className={cn(
-          'relative z-10 h-5 w-5 rounded-full shadow-md flex items-center justify-center',
+          'absolute top-1 left-1 z-10 h-5 w-5 rounded-full shadow-md block',
           isDark
             ? 'bg-gradient-to-br from-[#FEF08A] to-[#F59E0B]/80'
             : 'bg-gradient-to-br from-[#FDE047] to-[#F59E0B]'
@@ -73,11 +69,11 @@ export function DayNightToggle({
           initial={false}
           animate={{ opacity: isDark ? 1 : 0, scale: isDark ? 1 : 0.6 }}
           transition={{ duration: 0.18 }}
-          className="relative h-full w-full rounded-full"
+          className="relative block h-full w-full rounded-full"
           aria-hidden="true"
         >
-          <span className="absolute top-1 left-1 h-1.5 w-1.5 rounded-full bg-[#B45309]/25" />
-          <span className="absolute bottom-1 right-1 h-1 w-1 rounded-full bg-[#B45309]/25" />
+          <span className="absolute top-1 left-1.5 h-1.5 w-1.5 rounded-full bg-[#B45309]/25" />
+          <span className="absolute bottom-1.5 right-1 h-1 w-1 rounded-full bg-[#B45309]/25" />
         </motion.span>
       </motion.span>
     </button>
