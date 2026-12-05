@@ -33,6 +33,7 @@ import { cn } from '@/lib/utils';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const isLoginPage = pathname === '/login';
   const {
     theme,
     toggleTheme,
@@ -81,6 +82,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   ];
 
   const currentLanguageLabel = LANGUAGE_OPTIONS.find((l) => l.code === locale)?.label || 'English';
+
+  if (isLoginPage) {
+    return (
+      <MotionConfig reducedMotion={settings?.reduced_motion ? 'always' : 'user'}>
+        {children}
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion={settings?.reduced_motion ? 'always' : 'user'}>
@@ -419,11 +428,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {/* Day / Night Toggle */}
               <DayNightToggle theme={theme} onToggle={toggleTheme} />
 
-              {/* Operator Profile */}
-              <div className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3 py-1.5 text-xs">
+              {/* Operator Profile / Sign In Link */}
+              <Link
+                href="/login"
+                title="Operator Sign In / Switch Account"
+                className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] shadow-sm px-3 py-1.5 text-xs transition-colors"
+              >
                 <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
                 <span className="font-medium">{settings?.operator_name || 'Operator-01'}</span>
-              </div>
+              </Link>
             </div>
           </header>
 
