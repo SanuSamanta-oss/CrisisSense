@@ -68,8 +68,12 @@
     cursor: not-allowed;
   }
 
+  button:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+
   button:not(:disabled):active {
-    transform: scale(0.97);
+    transform: scale(0.95) translateY(0px);
   }
 
   button,

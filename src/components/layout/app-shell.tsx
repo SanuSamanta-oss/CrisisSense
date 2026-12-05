@@ -282,7 +282,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Menu className="h-4 w-4" />
               </button>
 
-              <div className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] px-3 py-1.5 text-xs">
+              <div className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3 py-1.5 text-xs">
                 <span className="h-2 w-2 rounded-full bg-amber-400" />
                 <span className="font-medium text-[var(--text-secondary)]">
                   {settings?.simulation_mode ? t.status.simulationActive : t.status.prototypeMode}
@@ -290,7 +290,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div
-                className="hidden md:flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text-secondary)]"
+                className="hidden md:flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3 py-1.5 text-xs text-[var(--text-secondary)]"
                 title="Real database connection status"
               >
                 <Database className="h-3.5 w-3.5 text-emerald-400" />
@@ -299,7 +299,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
               <div
                 className={cn(
-                  'hidden md:flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs',
+                  'hidden md:flex items-center gap-1.5 rounded-full shadow-sm px-3 py-1.5 text-xs',
                   aiHealthy
                     ? 'bg-emerald-500/15 text-emerald-400'
                     : 'bg-amber-500/15 text-amber-400'
@@ -330,7 +330,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
 
               {/* Language Selector */}
-              <div className="flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] px-3 py-1.5">
+              <div className="flex items-center gap-1.5 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3 py-1.5 hover:bg-[var(--bg-muted)] transition-colors">
                 <Globe className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                 <select
                   aria-label="Interface language"
@@ -388,7 +388,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DayNightToggle theme={theme} onToggle={toggleTheme} />
 
               {/* Operator Profile */}
-              <div className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] px-3 py-1.5 text-xs">
+              <div className="hidden sm:flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] shadow-sm px-3 py-1.5 text-xs">
                 <UserCheck className="h-3.5 w-3.5 text-emerald-400" />
                 <span className="font-medium">{settings?.operator_name || 'Operator-01'}</span>
               </div>
