@@ -316,8 +316,8 @@ export default function CommandCenterPage() {
                 <div className="text-[11px] text-[var(--text-muted)] mb-1">Category Distribution</div>
                 <ResponsiveContainer width="100%" height="90%">
                   <BarChart data={categoryData}>
-                    <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={24} />
+                    <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} width={24} />
                     <Tooltip />
                     <Bar dataKey="count" fill="#334DAF" radius={[8, 8, 0, 0]} />
                   </BarChart>
@@ -327,8 +327,8 @@ export default function CommandCenterPage() {
                 <div className="text-[11px] text-[var(--text-muted)] mb-1">Language Distribution</div>
                 <ResponsiveContainer width="100%" height="90%">
                   <BarChart data={langData}>
-                    <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={24} />
+                    <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} width={24} />
                     <Tooltip />
                     <Bar dataKey="count" radius={[8, 8, 0, 0]}>
                       {langData.map((_, idx) => (

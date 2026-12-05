@@ -52,8 +52,8 @@ export default function ReportsAnalyticsPage() {
               <ResponsiveContainer width="100%" height="85%">
                 {cIdx % 2 === 0 ? (
                   <BarChart data={chart.data}>
-                    <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={28} />
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--text-secondary)' }} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--text-secondary)' }} width={28} />
                     <Tooltip />
                     <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                       {chart.data.map((_, i) => (

@@ -9,8 +9,8 @@
   --border-subtle: rgba(208, 228, 254, 0.10);
   --border-strong: rgba(112, 150, 209, 0.28);
   --text-primary: #f9fbff;
-  --text-secondary: #e8f2fe;
-  --text-muted: #d0e4fe;
+  --text-secondary: #eef5ff;
+  --text-muted: #dcebff;
   --accent-blue: #334daf;
   --accent-sky: #7096d1;
   --accent-link: #d0e4fe;
@@ -34,8 +34,8 @@
   --border-subtle: rgba(9, 31, 92, 0.06);
   --border-strong: rgba(51, 77, 175, 0.16);
   --text-primary: #091f5c;
-  --text-secondary: #1a357e;
-  --text-muted: #334daf;
+  --text-secondary: #152d6e;
+  --text-muted: #243f8f;
   --accent-blue: #334daf;
   --accent-sky: #7096d1;
   --accent-link: #334daf;
@@ -127,27 +127,32 @@
 }
 
 /* High-contrast semantic text overrides for Light Theme */
+[data-theme="light"] .text-amber-200,
 [data-theme="light"] .text-amber-300,
 [data-theme="light"] .text-amber-400 {
-  color: #b45309;
+  color: #92400e;
 }
 
+[data-theme="light"] .text-emerald-200,
 [data-theme="light"] .text-emerald-300,
 [data-theme="light"] .text-emerald-400 {
-  color: #047857;
+  color: #065f46;
 }
 
+[data-theme="light"] .text-red-200,
 [data-theme="light"] .text-red-300,
 [data-theme="light"] .text-red-400 {
-  color: #b91c1c;
+  color: #991b1b;
 }
 
+[data-theme="light"] .text-blue-300,
 [data-theme="light"] .text-blue-400 {
-  color: #1d4ed8;
+  color: #1e40af;
 }
 
+[data-theme="light"] .text-slate-300,
 [data-theme="light"] .text-slate-400 {
-  color: #334155;
+  color: #1e293b;
 }
 
 /* Custom subtle scrollbars */
