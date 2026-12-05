@@ -18,10 +18,13 @@ export default function IncidentMapPage() {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [selected, setSelected] = useState<IncidentRecord | null>(null);
 
-  // STRICT RULE: Display ONLY operator-verified locations as actionable pins
+  // Display operator-verified pins AND live device GPS emergency beacons (never fabricated/extracted-only)
   const verifiedGeoIncidents = useMemo(() => {
     return incidents.filter((inc) => {
-      if (inc.location.verification_status !== 'operator_verified') return false;
+      const isMappable =
+        inc.location.verification_status === 'operator_verified' ||
+        inc.location.verification_status === 'device_gps';
+      if (!isMappable) return false;
       if (inc.location.latitude === null || inc.location.longitude === null) return false;
       if (priorityFilter !== 'all' && inc.priority !== priorityFilter) return false;
       if (categoryFilter !== 'all' && inc.incident_type !== categoryFilter) return false;
@@ -29,7 +32,13 @@ export default function IncidentMapPage() {
     });
   }, [incidents, priorityFilter, categoryFilter]);
 
-  const unverifiedCount = incidents.length - incidents.filter((i) => i.location.verification_status === 'operator_verified').length;
+  const unverifiedCount =
+    incidents.length -
+    incidents.filter(
+      (i) =>
+        i.location.verification_status === 'operator_verified' ||
+        i.location.verification_status === 'device_gps'
+    ).length;
 
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
@@ -83,12 +92,25 @@ export default function IncidentMapPage() {
 
     verifiedGeoIncidents.forEach((inc) => {
       if (inc.location.latitude === null || inc.location.longitude === null) return;
+      const isLiveEmergency =
+        inc.location.verification_status === 'device_gps' ||
+        inc.priority === 'critical' ||
+        inc.source_channel === 'citizen_sms';
+
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = 'w-5 h-5 rounded-full border-2 border-white shadow-md cursor-pointer';
-      el.style.backgroundColor = colorMap[inc.priority] || '#3b82f6';
-      el.title = `${inc.incident_code} (${inc.priority})`;
+      el.title = `${inc.incident_code} (${isLiveEmergency ? 'LIVE EMERGENCY' : inc.priority})`;
       el.onclick = () => setSelected(inc);
+
+      if (isLiveEmergency) {
+        el.className = 'relative flex items-center justify-center w-7 h-7 cursor-pointer';
+        el.innerHTML =
+          '<span class="absolute inset-0 rounded-full bg-red-500/60 animate-ping"></span>' +
+          '<span class="relative w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></span>';
+      } else {
+        el.className = 'w-5 h-5 rounded-full border-2 border-white shadow-md cursor-pointer';
+        el.style.backgroundColor = colorMap[inc.priority] || '#3b82f6';
+      }
 
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([inc.location.longitude, inc.location.latitude])

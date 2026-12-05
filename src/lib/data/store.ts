@@ -115,6 +115,8 @@ function nextCodes(store: CrisisStoreState): { id: string; incidentCode: string;
 export async function ingestMessage(params: {
   message: string;
   source_channel: IncidentRecord['source_channel'];
+  device_latitude?: number | null;
+  device_longitude?: number | null;
   is_simulation: boolean;
   simulation_session_id?: string | null;
   manual_priority?: PriorityLevel;
@@ -266,6 +268,28 @@ export async function ingestMessage(params: {
       created_at: now,
       updated_at: now,
     };
+  }
+
+  const hasDeviceGps =
+    typeof params.device_latitude === 'number' &&
+    typeof params.device_longitude === 'number' &&
+    Number.isFinite(params.device_latitude) &&
+    Number.isFinite(params.device_longitude);
+
+  if (hasDeviceGps) {
+    incident.location = {
+      raw_text:
+        incident.location.raw_text ||
+        `${params.device_latitude!.toFixed(5)}, ${params.device_longitude!.toFixed(5)}`,
+      normalized_text:
+        incident.location.normalized_text ||
+        `Live Device GPS (${params.device_latitude!.toFixed(4)}, ${params.device_longitude!.toFixed(4)})`,
+      latitude: params.device_latitude!,
+      longitude: params.device_longitude!,
+      verification_status: 'device_gps',
+    };
+    incident.missing_information = incident.missing_information.filter((m) => m !== 'location');
+    incident.audit_flags = incident.audit_flags.filter((f) => f.code !== 'MISSING_LOCATION');
   }
 
   store.incidents.unshift(incident);

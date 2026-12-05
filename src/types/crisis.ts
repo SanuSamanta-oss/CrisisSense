@@ -21,7 +21,7 @@ export type IncidentCategory =
 export type UrgencyLevel = 'critical' | 'high' | 'medium' | 'low' | 'unknown';
 export type PriorityLevel = 'critical' | 'high' | 'medium' | 'low';
 export type InjurySeverity = 'unknown' | 'minor' | 'serious' | 'critical';
-export type LocationVerificationStatus = 'missing' | 'extracted' | 'operator_verified';
+export type LocationVerificationStatus = 'missing' | 'extracted' | 'device_gps' | 'operator_verified';
 export type HumanVerificationStatus =
   | 'needs_verification'
   | 'operator_verified'

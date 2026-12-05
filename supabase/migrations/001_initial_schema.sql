@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS incidents (
   location_normalized_text TEXT,
   latitude DOUBLE PRECISION,
   longitude DOUBLE PRECISION,
-  location_verification_status TEXT NOT NULL DEFAULT 'missing' CHECK (location_verification_status IN ('missing', 'extracted', 'operator_verified')),
+  location_verification_status TEXT NOT NULL DEFAULT 'missing' CHECK (location_verification_status IN ('missing', 'extracted', 'device_gps', 'operator_verified')),
   people_affected INTEGER CHECK (people_affected IS NULL OR people_affected >= 0),
   people_trapped INTEGER CHECK (people_trapped IS NULL OR people_trapped >= 0),
   injuries_reported BOOLEAN,

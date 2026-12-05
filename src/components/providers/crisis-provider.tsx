@@ -58,6 +58,8 @@ interface CrisisContextValue {
   submitReport: (payload: {
     message: string;
     source_channel?: IncidentRecord['source_channel'];
+    device_latitude?: number | null;
+    device_longitude?: number | null;
     is_simulation?: boolean;
     manual_priority?: PriorityLevel;
     manual_category?: IncidentCategory;
@@ -200,6 +202,8 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
           body: JSON.stringify({
             message: payload.message,
             source_channel: payload.source_channel || 'web_intake',
+            device_latitude: payload.device_latitude ?? null,
+            device_longitude: payload.device_longitude ?? null,
             is_simulation: Boolean(payload.is_simulation),
             manual_priority: payload.manual_priority,
             manual_category: payload.manual_category,

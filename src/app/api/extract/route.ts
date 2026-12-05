@@ -65,6 +65,8 @@ export async function POST(request: NextRequest) {
   const result = await ingestMessage({
     message: parsed.data.message,
     source_channel: parsed.data.source_channel,
+    device_latitude: parsed.data.device_latitude,
+    device_longitude: parsed.data.device_longitude,
     is_simulation: parsed.data.is_simulation,
     simulation_session_id: parsed.data.simulation_session_id,
     manual_priority: parsed.data.manual_priority,

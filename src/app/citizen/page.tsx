@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   AlertTriangle,
@@ -26,6 +26,23 @@ export default function CitizenSmsAppPage() {
   const [gpsLoading, setGpsLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [receipt, setReceipt] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) return;
+    const watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        setGpsCoords({
+          lat: Number(pos.coords.latitude.toFixed(5)),
+          lng: Number(pos.coords.longitude.toFixed(5)),
+        });
+      },
+      () => {
+        // User has not granted GPS yet; manual Attach GPS button remains available
+      },
+      { enableHighAccuracy: true, maximumAge: 10000, timeout: 8000 }
+    );
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, []);
 
   const handleAttachGps = () => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -65,6 +82,8 @@ export default function CitizenSmsAppPage() {
     const res = await submitReport({
       message: parts.join(' '),
       source_channel: 'citizen_sms',
+      device_latitude: gpsCoords?.lat ?? null,
+      device_longitude: gpsCoords?.lng ?? null,
     });
 
     setSending(false);

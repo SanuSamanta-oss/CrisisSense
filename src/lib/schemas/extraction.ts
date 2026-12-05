@@ -28,6 +28,7 @@ export const InjurySeveritySchema = z.enum(['unknown', 'minor', 'serious', 'crit
 export const LocationVerificationStatusSchema = z.enum([
   'missing',
   'extracted',
+  'device_gps',
   'operator_verified',
 ]);
 
@@ -78,6 +79,8 @@ export const IngestSingleReportSchema = z.object({
   source_channel: z
     .enum(['web_intake', 'citizen_sms', 'voice_transcript', 'bulk_import', 'simulation', 'manual_entry'])
     .default('web_intake'),
+  device_latitude: z.number().min(-90).max(90).nullable().optional(),
+  device_longitude: z.number().min(-180).max(180).nullable().optional(),
   is_simulation: z.boolean().default(false),
   simulation_session_id: z.string().nullable().optional(),
   manual_priority: PriorityLevelSchema.optional(),

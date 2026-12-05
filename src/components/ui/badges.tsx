@@ -105,6 +105,10 @@ export function LocationStatusBadge({ status }: { status: LocationVerificationSt
       cls: 'bg-amber-500/15 text-amber-400',
       label: 'AI Extracted (Unverified)',
     },
+    device_gps: {
+      cls: 'bg-red-500/15 text-red-400 font-semibold',
+      label: 'Live Device GPS',
+    },
     operator_verified: {
       cls: 'bg-emerald-500/15 text-emerald-400',
       label: 'Operator Verified Pin',

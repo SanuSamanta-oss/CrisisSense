@@ -96,6 +96,21 @@
   <script>
     const form = document.getElementById('smsForm');
     const statusEl = document.getElementById('status');
+    let liveCoords = null;
+
+    if ('geolocation' in navigator) {
+      navigator.geolocation.watchPosition(
+        (pos) => {
+          liveCoords = {
+            lat: Number(pos.coords.latitude.toFixed(5)),
+            lng: Number(pos.coords.longitude.toFixed(5)),
+          };
+        },
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 10000, timeout: 8000 }
+      );
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       statusEl.className = 'status';
@@ -108,7 +123,12 @@
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: fullMessage, source_channel: 'citizen_sms' })
+          body: JSON.stringify({
+            message: fullMessage,
+            source_channel: 'citizen_sms',
+            device_latitude: liveCoords ? liveCoords.lat : null,
+            device_longitude: liveCoords ? liveCoords.lng : null,
+          })
         });
         if (!res.ok) throw new Error('Server returned ' + res.status);
         document.getElementById('msg').value = '';
