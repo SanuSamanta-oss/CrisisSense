@@ -154,7 +154,7 @@ export default function CommandCenterPage() {
         <section className="xl:col-span-2 rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Live Incident Feed</h2>
-            <Link href="/incidents" className="text-xs text-[#7096D1] hover:underline">
+            <Link href="/incidents" className="text-xs font-medium text-[var(--accent-link)] hover:underline">
               View full queue
             </Link>
           </div>
@@ -284,7 +284,7 @@ export default function CommandCenterPage() {
         <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Latest Operator Actions</h2>
-            <Link href="/activity" className="text-xs text-emerald-400 hover:underline">
+            <Link href="/activity" className="text-xs font-medium text-[var(--accent-link)] hover:underline">
               Full audit trail
             </Link>
           </div>
