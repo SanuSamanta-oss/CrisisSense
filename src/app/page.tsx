@@ -8,7 +8,9 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  ExternalLink,
   FileText,
+  MessageSquare,
   Send,
   ShieldAlert,
 } from 'lucide-react';
@@ -35,6 +37,7 @@ export default function CommandCenterPage() {
     (i) => i.verification_status === 'operator_verified' || i.verification_status === 'edited_and_verified'
   ).length;
   const resolved = incidents.filter((i) => i.resolution_status === 'resolved').length;
+  const citizenSmsIncidents = incidents.filter((i) => i.source_channel === 'citizen_sms');
 
   const priorityCounts = [
     { name: 'Critical', count: critical, color: '#ef4444' },
@@ -83,7 +86,15 @@ export default function CommandCenterPage() {
           <h1 className="text-xl font-semibold tracking-tight">{t.nav.commandCenter}</h1>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">{t.subtitle}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/citizen"
+            target="_blank"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] px-4 py-2 text-xs font-medium shadow-sm transition-colors"
+          >
+            <span>Open Citizen SMS App</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </Link>
           <Link
             href="/simulation"
             className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] px-4 py-2 text-xs font-medium shadow-sm transition-colors"
@@ -146,6 +157,56 @@ export default function CommandCenterPage() {
           </button>
         </form>
         {submitNote && <p className="text-xs text-[var(--text-secondary)]">{submitNote}</p>}
+      </section>
+
+      {/* Dedicated Citizen SMS Portal Section */}
+      <section className="rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="h-4 w-4 text-[var(--accent-link)]" />
+            <h2 className="text-sm font-semibold">
+              Dedicated Citizen Emergency SMS Feed ({citizenSmsIncidents.length})
+            </h2>
+          </div>
+          <Link
+            href="/citizen"
+            target="_blank"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-link)] hover:underline"
+          >
+            <span>Launch Citizen SMS Portal</span>
+            <ExternalLink className="h-3 w-3" />
+          </Link>
+        </div>
+
+        {citizenSmsIncidents.length === 0 ? (
+          <div className="rounded-2xl bg-[var(--bg-elevated)] p-6 text-center text-xs text-[var(--text-muted)]">
+            No live Citizen SMS reports yet. Open the Citizen SMS App in another tab to send a distress message and watch it appear here automatically.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {citizenSmsIncidents.slice(0, 4).map((inc) => (
+              <div
+                key={inc.id}
+                onClick={() => setSelected(inc)}
+                className="rounded-2xl bg-[var(--bg-elevated)] hover:bg-[var(--bg-muted)] p-4 cursor-pointer transition-colors space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs font-semibold">{inc.incident_code}</span>
+                    <PriorityBadge priority={inc.priority} />
+                    <VerificationBadge status={inc.verification_status} />
+                  </div>
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    {formatRelativeTime(inc.created_at)}
+                  </span>
+                </div>
+                <p className="text-xs text-[var(--text-primary)] line-clamp-2">
+                  {settings?.pii_masking_enabled ? inc.masked_message : inc.original_message}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Main Grid: Live Feed + Priority Overview */}

@@ -172,7 +172,7 @@ export interface IncidentRecord {
   original_message: string;
   masked_message: string;
   normalized_summary: string;
-  source_channel: 'web_intake' | 'voice_transcript' | 'bulk_import' | 'simulation' | 'manual_entry';
+  source_channel: 'web_intake' | 'citizen_sms' | 'voice_transcript' | 'bulk_import' | 'simulation' | 'manual_entry';
   processing_status: ProcessingStatus;
   processing_error: string | null;
   language: SupportedLanguage;

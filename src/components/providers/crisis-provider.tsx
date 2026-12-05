@@ -162,6 +162,10 @@ export function CrisisProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshAll();
+    const interval = setInterval(() => {
+      refreshAll();
+    }, 5000);
+    return () => clearInterval(interval);
   }, [refreshAll]);
 
   const submitReport: CrisisContextValue['submitReport'] = useCallback(

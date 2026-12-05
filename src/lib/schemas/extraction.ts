@@ -76,7 +76,7 @@ export const ExtractionResultSchema = z.object({
 export const IngestSingleReportSchema = z.object({
   message: z.string().trim().min(3, 'Message must be at least 3 characters').max(4000, 'Message exceeds 4000 character limit'),
   source_channel: z
-    .enum(['web_intake', 'voice_transcript', 'bulk_import', 'simulation', 'manual_entry'])
+    .enum(['web_intake', 'citizen_sms', 'voice_transcript', 'bulk_import', 'simulation', 'manual_entry'])
     .default('web_intake'),
   is_simulation: z.boolean().default(false),
   simulation_session_id: z.string().nullable().optional(),
@@ -90,7 +90,7 @@ export const IngestBulkReportSchema = z.object({
       z.object({
         message: z.string().trim().min(3).max(4000),
         source_channel: z
-          .enum(['web_intake', 'voice_transcript', 'bulk_import', 'simulation', 'manual_entry'])
+          .enum(['web_intake', 'citizen_sms', 'voice_transcript', 'bulk_import', 'simulation', 'manual_entry'])
           .default('bulk_import'),
       })
     )

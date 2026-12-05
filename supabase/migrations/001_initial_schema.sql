@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS reports (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   report_code TEXT NOT NULL UNIQUE,
   original_message TEXT NOT NULL,
-  source_channel TEXT NOT NULL DEFAULT 'web_intake' CHECK (source_channel IN ('web_intake', 'voice_transcript', 'bulk_import', 'simulation', 'manual_entry')),
+  source_channel TEXT NOT NULL DEFAULT 'web_intake' CHECK (source_channel IN ('web_intake', 'citizen_sms', 'voice_transcript', 'bulk_import', 'simulation', 'manual_entry')),
   detected_language TEXT NOT NULL DEFAULT 'unknown' CHECK (detected_language IN ('english', 'hindi', 'bengali', 'romanized_bengali', 'romanized_hindi', 'mixed', 'unknown')),
   processing_status TEXT NOT NULL DEFAULT 'awaiting_ai' CHECK (processing_status IN ('ai_processed', 'awaiting_ai', 'ai_failed', 'manually_reviewed', 'manually_entered')),
   processing_error TEXT,

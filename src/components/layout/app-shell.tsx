@@ -33,7 +33,7 @@ import { cn } from '@/lib/utils';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isLoginPage = pathname === '/login';
+  const isStandalonePage = pathname === '/login' || pathname === '/citizen';
   const {
     theme,
     toggleTheme,
@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const currentLanguageLabel = LANGUAGE_OPTIONS.find((l) => l.code === locale)?.label || 'English';
 
-  if (isLoginPage) {
+  if (isStandalonePage) {
     return (
       <MotionConfig reducedMotion={settings?.reduced_motion ? 'always' : 'user'}>
         {children}
