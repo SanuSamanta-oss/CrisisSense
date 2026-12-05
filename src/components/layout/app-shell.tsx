@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import {
   Activity,
-  AlertTriangle,
   BarChart3,
   Bell,
   Bot,
@@ -30,6 +29,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCrisis } from '@/components/providers/crisis-provider';
+import { SidebarWeatherCard } from '@/components/layout/weather-card';
 import type { UiLocale } from '@/lib/i18n/translations';
 import { cn } from '@/lib/utils';
 
@@ -191,16 +191,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <AnimatePresence initial={false}>
             {!collapsed && (
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="p-3.5 m-2.5 rounded-2xl bg-black/20 text-[11px] text-emerald-100/75 leading-relaxed"
+                initial={{ opacity: 0, height: 0, scale: 0.95 }}
+                animate={{ opacity: 1, height: 'auto', scale: 1 }}
+                exit={{ opacity: 0, height: 0, scale: 0.95 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="px-2.5 pb-2.5 space-y-2 overflow-hidden shrink-0"
               >
-                <div className="flex items-center gap-1.5 font-medium text-emerald-100 mb-1">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-300 shrink-0" />
-                  <span>Prototype Notice</span>
-                </div>
-                {t.disclaimer}
+                <SidebarWeatherCard />
               </motion.div>
             )}
           </AnimatePresence>
